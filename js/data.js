@@ -1,0 +1,275 @@
+// js/data.js
+const CALENDAR_CONFIG = {
+    title: "31 Días Contigo",
+    subtitle: "Cada día guarda algo distinto. Vuelve mañana para descubrir el siguiente.",
+    targetMonth: 11, // 11 = Diciembre
+    unlockAllForTesting: false
+};
+const DAYS_DATA = [
+    {
+        day: 1,
+        type: "audio",
+        title: "Para empezar diciembre",
+        mediaUrl: "assets/audio/dia1.mp3", // Graba una nota de voz en tu cel y pásala aquí
+        message: "Quería que lo primero que abrieras fuera mi voz explicándote por qué hice esto para ti.",
+        dateLabel: "1 de Diciembre"
+    },
+    {
+        day: 2,
+        type: "link",
+        title: "La canción de hoy",
+        linkText: "Escuchar en Spotify",
+        linkUrl: "https://open.spotify.com",
+        message: "Ponte audífonos y escúchala completa. Cada vez que suena me acuerdo de ti.",
+        dateLabel: "2 de Diciembre"
+    },
+    {
+        day: 3,
+        type: "coupon",
+        title: "Antojo libre",
+        couponCode: "ANTOJO-03",
+        couponDetail: "Válido por un postre, café o helado donde tú elijas. Yo invito, cero excusas.",
+        message: "Úsalo hoy mismo o guárdalo para cuando necesites subir el ánimo.",
+        dateLabel: "3 de Diciembre"
+    },
+    {
+        day: 4,
+        featured: true, // FECHA IMPORTANTE
+        type: "coupon",
+        title: "4 de Diciembre: Noche Especial",
+        couponCode: "CENA-04DIC",
+        couponDetail: "Reserva confirmada para dos. Solo tienes que alistarte y dejarme encargarme del resto.",
+        message: "Hoy es una fecha importante y quería celebrarla como se merece. Nos vemos esta noche.",
+        dateLabel: "4 de Diciembre ★"
+    },
+    {
+        day: 5,
+        type: "photo",
+        title: "Uno de mis momentos favoritos",
+        mediaUrl: "assets/img/dia5.jpg",
+        message: "De todas las fotos que tenemos, esta siempre me devuelve exactamente a cómo me sentía ese día.",
+        dateLabel: "5 de Diciembre"
+    },
+    {
+        day: 6,
+        type: "note",
+        title: "3 cosas que admiro de ti",
+        noteBody: "1. Tu forma de resolver todo incluso en los días pesados.\n2. Cómo haces que cualquier plan sencillo se vuelva el mejor momento de la semana.\n3. La paz que me das cuando estamos juntos.",
+        message: "Solo quería dejártelo por escrito para que nunca se te olvide.",
+        dateLabel: "6 de Diciembre"
+    },
+    {
+        day: 7,
+        featured: true, // NOCHE DE VELITAS
+        type: "coupon",
+        title: "Noche de Velitas",
+        couponCode: "VELITAS-07",
+        couponDetail: "Vale por una noche de velitas juntos: buena música, algo rico de tomar y pedir nuestros deseos para el próximo año.",
+        message: "Hoy prendemos una velita por todo lo bonito que hemos construido y lo que viene.",
+        dateLabel: "7 de Diciembre ★"
+    },
+    {
+        day: 8,
+        type: "video",
+        title: "Un recuerdo en movimiento",
+        mediaUrl: "assets/video/dia8.mp4",
+        message: "Imposible ver este clip sin reírme. Gracias por estos momentos.",
+        dateLabel: "8 de Diciembre"
+    },
+    {
+        day: 9,
+        type: "link",
+        title: "Nuestra playlist",
+        linkText: "Abrir Playlist",
+        linkUrl: "https://open.spotify.com",
+        message: "Armé esta lista con canciones que tienen tu nombre escrito por todos lados.",
+        dateLabel: "9 de Diciembre"
+    },
+    {
+        day: 10,
+        type: "audio",
+        title: "Un pensamiento rápido",
+        mediaUrl: "assets/audio/dia10.mp3",
+        message: "Un audio cortico para acompañarte hoy en el camino.",
+        dateLabel: "10 de Diciembre"
+    },
+    {
+        day: 11,
+        type: "coupon",
+        title: "Tarde de películas sin discusiones",
+        couponCode: "CINE-11",
+        couponDetail: "Tú eliges la película (o maratón), yo pongo las crispetas y la comida.",
+        message: "Prometo no dormirme a la mitad.",
+        dateLabel: "11 de Diciembre"
+    },
+    {
+        day: 12,
+        type: "photo",
+        title: "Esta sonrisa",
+        mediaUrl: "assets/img/dia12.jpg",
+        message: "Mi vista favorita en cualquier lugar.",
+        dateLabel: "12 de Diciembre"
+    },
+    {
+        day: 13,
+        type: "note",
+        title: "Si hoy tuviste un día pesado...",
+        noteBody: "Respira hondo. No tienes que poder con todo hoy mismo. Aquí estoy yo para escucharte, abrazarte o distraerte un rato cuando salgas.",
+        message: "Avísame cuando estés libre.",
+        dateLabel: "13 de Diciembre"
+    },
+    {
+        day: 14,
+        type: "coupon",
+        title: "Desayuno sin afán",
+        couponCode: "BRUNCH-14",
+        couponDetail: "Vale por un desayuno o brunch donde quieras, sin madrugar.",
+        message: "Porque los fines de semana contigo saben mejor.",
+        dateLabel: "14 de Diciembre"
+    },
+    {
+        day: 15,
+        type: "link",
+        title: "Sube el volumen",
+        linkText: "Escuchar canción",
+        linkUrl: "https://open.spotify.com",
+        message: "Esta es para ponerla en el carro o mientras te arreglas.",
+        dateLabel: "15 de Diciembre"
+    },
+    {
+        day: 16,
+        type: "audio",
+        title: "Mitad de mes",
+        mediaUrl: "assets/audio/dia16.mp3",
+        message: "Ya llegamos a la mitad del calendario. Escucha esto.",
+        dateLabel: "16 de Diciembre"
+    },
+    {
+        day: 17,
+        type: "photo",
+        title: "Un día cualquiera que fue perfecto",
+        mediaUrl: "assets/img/dia17.jpg",
+        message: "No necesitábamos nada extraordinario para pasarla increíble.",
+        dateLabel: "17 de Diciembre"
+    },
+    {
+        day: 18,
+        type: "coupon",
+        title: "Masaje relajante (sin límite de tiempo)",
+        couponCode: "RELAX-18",
+        couponDetail: "Vale por un masaje de espalda y hombros para quitar todo el estrés de diciembre.",
+        message: "Redimible hoy mismo antes de dormir.",
+        dateLabel: "18 de Diciembre"
+    },
+    {
+        day: 19,
+        type: "note",
+        title: "Lo que más me gusta de nosotros",
+        noteBody: "Que podemos reírnos de cualquier tontería durante horas y al segundo siguiente hablar en serio de la vida. Esa complicidad no se encuentra fácil.",
+        message: "Gracias por ser mi equipo.",
+        dateLabel: "19 de Diciembre"
+    },
+    {
+        day: 20,
+        type: "video",
+        title: "Detrás de cámaras",
+        mediaUrl: "assets/video/dia20.mp4",
+        message: "Otro video guardado en mi galería que vale oro.",
+        dateLabel: "20 de Diciembre"
+    },
+    {
+        day: 21,
+        type: "link",
+        title: "Para el tráfico o el camino",
+        linkText: "Reproducir ahora",
+        linkUrl: "https://open.spotify.com",
+        message: "Para que el trayecto de hoy se te haga más corto.",
+        dateLabel: "21 de Diciembre"
+    },
+    {
+        day: 22,
+        type: "coupon",
+        title: "Salida improvisada",
+        couponCode: "RUTA-22",
+        couponDetail: "Vale por dar una vuelta sin rumbo fijo, buena música y parar a comer algo rico.",
+        message: "Tú pones la música, yo manejo.",
+        dateLabel: "22 de Diciembre"
+    },
+    {
+        day: 23,
+        type: "audio",
+        title: "Víspera de Navidad",
+        mediaUrl: "assets/audio/dia23.mp3",
+        message: "Mañana es 24, pero hoy quería decirte algo antes.",
+        dateLabel: "23 de Diciembre"
+    },
+    {
+        day: 24,
+        featured: true, // NOCHEBUENA
+        type: "note",
+        title: "Feliz Navidad, mi regalo favorito",
+        noteBody: "Llegó el 24 y quería que supieras que tenerte en mi vida este año ha sido el mejor regalo de todos. No importa qué haya debajo del árbol cuando ya tengo lo más importante conmigo. Gracias por cada risa, cada abrazo y cada momento compartido.",
+        message: "Feliz Nochebuena. Esta noche brindamos juntos.",
+        dateLabel: "24 de Diciembre ★"
+    },
+    {
+        day: 25,
+        type: "photo",
+        title: "Recuerdo de Navidad",
+        mediaUrl: "assets/img/dia25.jpg",
+        message: "Guardando este momento para siempre.",
+        dateLabel: "25 de Diciembre"
+    },
+    {
+        day: 26,
+        type: "coupon",
+        title: "Día de cero obligaciones",
+        couponCode: "CHILL-26",
+        couponDetail: "Vale por pedir domicilio de lo que quieras y quedarnos descansando todo el día.",
+        message: "Después del 24 nos merecemos esto.",
+        dateLabel: "26 de Diciembre"
+    },
+    {
+        day: 27,
+        type: "link",
+        title: "Mood fin de año",
+        linkText: "Escuchar tema",
+        linkUrl: "https://open.spotify.com",
+        message: "Para ir entrando en ambiente de cierre de año.",
+        dateLabel: "27 de Diciembre"
+    },
+    {
+        day: 28,
+        type: "audio",
+        title: "Lo que aprendí contigo este año",
+        mediaUrl: "assets/audio/dia28.mp3",
+        message: "Un audio sincero cerrando diciembre.",
+        dateLabel: "28 de Diciembre"
+    },
+    {
+        day: 29,
+        type: "photo",
+        title: "Casi cerrando el calendario",
+        mediaUrl: "assets/img/dia29.jpg",
+        message: "Ya casi llegamos al día 31, pero todavía quedan sorpresas.",
+        dateLabel: "29 de Diciembre"
+    },
+    {
+        day: 30,
+        type: "coupon",
+        title: "Un deseo libre para enero",
+        couponCode: "ENERO-30",
+        couponDetail: "Un comodín abierto para cualquier plan que quieras hacer en enero. Tú mandas.",
+        message: "Para que diciembre no se acabe del todo.",
+        dateLabel: "30 de Diciembre"
+    },
+    {
+        day: 31,
+        featured: true, // FIN DE AÑO
+        type: "video",
+        title: "31 de Diciembre: Por nuestro próximo año",
+        mediaUrl: "assets/video/dia31.mp4",
+        message: "Se acaba el año y este calendario, pero lo mejor apenas empieza. Gracias por hacer de este diciembre algo inolvidable. ¡Feliz Año Nuevo!",
+        dateLabel: "31 de Diciembre ★"
+    }
+];

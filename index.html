@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>31 Días Contigo — Calendario de Adviento</title>
+    <!-- Tipografías editoriales reales (Cormorant Garamond + Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="grain-overlay"></div>
+
+    <header class="hero-header">
+        <p class="eyebrow">DICIEMBRE</p>
+        <h1>31 Días Contigo</h1>
+        <p class="subtitle">Un pequeño detalle para cada día del mes. Vuelve mañana por el siguiente.</p>
+    </header>
+
+    <main class="container">
+        <section id="calendar-grid" class="bento-grid" aria-label="Calendario de 31 días">
+            <!-- Las 31 casillas se inyectan automáticamente desde js/app.js -->
+        </section>
+    </main>
+
+    <!-- Ventana emergente para mostrar foto/video/cupón -->
+    <div id="day-modal" class="modal-backdrop" aria-hidden="true">
+        <div class="modal-card">
+            <button id="close-modal" class="close-btn" aria-label="Cerrar">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Notificación flotante cuando un día está bloqueado -->
+    <div id="toast-notification" class="toast"></div>
+
+    <footer class="footer">
+        <p>Hecho con cariño Nicollita</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
