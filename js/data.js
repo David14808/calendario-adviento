@@ -10,7 +10,7 @@ const DAYS_DATA = [
         day: 1,
         type: "audio",
         title: "Para empezar diciembre",
-        mediaUrl: "assets/audioUno.opus", 
+        mediaUrl: "assets/audioUno.mp3", 
         message: "Quería que lo primero que escucharas fuera mi voz explicándote el que es esto Nicollita.",
         dateLabel: "1 de Diciembre"
     },
