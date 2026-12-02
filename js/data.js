@@ -10,8 +10,8 @@ const DAYS_DATA = [
         day: 1,
         type: "audio",
         title: "Para empezar diciembre",
-        mediaUrl: "assets/audio/dia1.mp3", // Graba una nota de voz en tu cel y pásala aquí
-        message: "Quería que lo primero que abrieras fuera mi voz explicándote por qué hice esto para ti.",
+        mediaUrl: "assets/audio/dia1.mp3", 
+        message: "Quería que lo primero que escucharas fuera mi voz explicándote el que es esto Nicollita.",
         dateLabel: "1 de Diciembre"
     },
     {
@@ -19,8 +19,8 @@ const DAYS_DATA = [
         type: "link",
         title: "La canción de hoy",
         linkText: "Escuchar en Spotify",
-        linkUrl: "https://open.spotify.com",
-        message: "Ponte audífonos y escúchala completa. Cada vez que suena me acuerdo de ti.",
+        linkUrl: "https://open.spotify.com/track/3OjVagLjye1BVTSEPeC0et?si=h35FwDKNSc2P-o9D7iK6Sw&utm_source=whatsapp&sci=spotify%3Acard-config%3A1IhMvvCLFVKHQBQ6lBx6LB",
+        message: "Hoy disfruta de esta cancion que nos marco por mucho tiempo jiji.",
         dateLabel: "2 de Diciembre"
     },
     {
