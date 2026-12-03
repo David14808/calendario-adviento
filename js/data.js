@@ -26,9 +26,9 @@ const DAYS_DATA = [
     {
         day: 3,
         type: "coupon",
-        title: "Antojo libre",
-        couponCode: "ANTOJO-03",
-        couponDetail: "Válido por un postre, café o helado donde tú elijas. Yo invito, cero excusas.",
+        title: "Primera carta",
+        couponCode: "Paseito-03",
+        couponDetail: "Hoy es un cupon para ir a comer un heladito donde tu quieras y como siempre con mucho y mucho amor mi Nicollita"
         message: "Úsalo hoy mismo o guárdalo para cuando necesites subir el ánimo.",
         dateLabel: "3 de Diciembre"
     },
