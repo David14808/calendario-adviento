@@ -28,7 +28,7 @@ const DAYS_DATA = [
         type: "coupon",
         title: "Primera carta",
         couponCode: "Paseito-03",
-        couponDetail: "Hoy es un cupon para ir a comer un heladito donde tu quieras y como siempre con mucho y mucho amor mi Nicollita"
+        couponDetail: "Hoy es un cupon para ir a comer un heladito donde tu quieras y como siempre con mucho y mucho amor mi Nicollita",
         message: "Úsalo hoy mismo o guárdalo para cuando necesites subir el ánimo.",
         dateLabel: "3 de Diciembre"
     },
