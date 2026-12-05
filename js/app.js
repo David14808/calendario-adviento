@@ -8,23 +8,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const devToggleBtn = document.getElementById("dev-mode-toggle");
 
     let openedDays = JSON.parse(localStorage.getItem("adviento_opened_days")) || [];
-    let devMode = CALENDAR_CONFIG.unlockAllForTesting;
+    let devMode = Boolean(CALENDAR_CONFIG && CALENDAR_CONFIG.unlockAllForTesting);
 
     function getMaxUnlockedDay() {
-    if (CALENDAR_CONFIG.unlockAllForTesting) return 31;
+        if (devMode || (CALENDAR_CONFIG && CALENDAR_CONFIG.unlockAllForTesting)) return 31;
 
-    const now = new Date();
-    const currentMonth = now.getMonth(); // 11 = Diciembre
-    const currentDate = now.getDate();
+        const now = new Date();
+        const currentMonth = now.getMonth(); // 11 = Diciembre
+        const currentDate = now.getDate();
 
-    if (currentMonth === CALENDAR_CONFIG.targetMonth) {
-        return currentDate; // Hoy 1 de dic devuelve 1; mañana 2 devuelve 2, etc.
+        if (currentMonth === CALENDAR_CONFIG.targetMonth) {
+            return currentDate;
+        }
+        if (currentMonth > CALENDAR_CONFIG.targetMonth) {
+            return 31;
+        }
+        return 0;
     }
-    if (currentMonth > CALENDAR_CONFIG.targetMonth) {
-        return 31;
-    }
-    return 0;
-}
 
     function playChime(type = "open") {
         try {
@@ -55,6 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let toastTimeout;
     function showToast(text) {
+        if (!toast) return;
         toast.textContent = text;
         toast.classList.add("show");
         clearTimeout(toastTimeout);
@@ -97,8 +98,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!isUnlocked) {
             playChime("locked");
             const card = document.querySelector(`.day-card[data-day="${item.day}"]`);
-            card.classList.add("shake");
-            setTimeout(() => card.classList.remove("shake"), 400);
+            if (card) {
+                card.classList.add("shake");
+                setTimeout(() => card.classList.remove("shake"), 400);
+            }
             showToast(`Paciencia... Se abre el ${item.dateLabel.replace(" ★", "")}.`);
             return;
         }
@@ -116,6 +119,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function openModal(item) {
         let mediaHTML = "";
+        const useCalligraphy = Boolean(item.calligraphy || item.type === "letter");
+        const calligraphyClass = useCalligraphy ? "carta-caligrafia" : "";
 
         if (item.type === "photo") {
             mediaHTML = `
@@ -160,14 +165,20 @@ document.addEventListener("DOMContentLoaded", () => {
                     </a>
                 </div>
             `;
-        } else if (item.type === "note") {
-            const formattedNote = item.noteBody.replace(/\n/g, "<br>");
+        } else if (item.type === "note" || item.type === "letter") {
+            const rawText = item.noteBody || item.message || "";
+            const formattedNote = rawText.replace(/\n/g, "<br>");
             mediaHTML = `
-                <div class="note-paper">
-                    <p>${formattedNote}</p>
+                <div class="note-paper ${calligraphyClass}">
+                    <p class="${calligraphyClass}">${formattedNote}</p>
                 </div>
             `;
         }
+
+        const showFooterMessage = item.message && item.type !== "letter" && !(item.type === "note" && item.noteBody);
+        const footerMessageHTML = showFooterMessage
+            ? `<p class="modal-message ${calligraphyClass}">${item.message.replace(/\n/g, "<br>")}</p>`
+            : "";
 
         modalBody.innerHTML = `
             <div class="modal-header-info">
@@ -175,7 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <h2 class="modal-title">${item.title}</h2>
             </div>
             ${mediaHTML}
-            <p class="modal-message">${item.message}</p>
+            ${footerMessageHTML}
         `;
 
         const copyBtn = modalBody.querySelector(".coupon-code-btn");
@@ -195,10 +206,14 @@ document.addEventListener("DOMContentLoaded", () => {
         if (media) media.pause();
     }
 
-    closeModalBtn.addEventListener("click", closeModal);
-    modal.addEventListener("click", (e) => {
-        if (e.target === modal) closeModal();
-    });
+    if (closeModalBtn) {
+        closeModalBtn.addEventListener("click", closeModal);
+    }
+    if (modal) {
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeModal();
+        });
+    }
 
     if (devToggleBtn) {
         devToggleBtn.addEventListener("click", () => {

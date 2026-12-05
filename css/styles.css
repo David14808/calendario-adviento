@@ -541,4 +541,13 @@ body::after {
     .day-card.featured {
         grid-column: span 2;
     }
+
+ .carta-caligrafia,
+.carta-caligrafia p {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(1.7rem, 3.3vw, 2.35rem);
+    line-height: 1.45;
+    color: #f5d89c;
+}
+
 }
