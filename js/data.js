@@ -35,18 +35,19 @@ const DAYS_DATA = [
 {
         day: 4,
         type: "letter",
+        featured: true,
         title: "Una carta para ti",
-        dateLabel: "4 de Diciembre",
+        dateLabel: "4 de Diciembre ★",
         calligraphy: true,
-        message: "Mi Nicollita,\n\nHoy Nicollita es una carta y una carta para decirte perdon, la he embarrado y no soporto ahora que no puedo besarte, no puedo tratarte como mi novia, me duele pero es lo que me gane, pero no importa porque sin importa que voy a luchar por ti y a decirte que voy a mejorar, voy a hacerle con toda para poder estar otra vez a tu ladito, para que vuelvas a confiar en mi, para que veas que puedo ser tu hombre, aunque se que no puedo arreglar nada con palabras lo hare con echos.\n\n Esta es la parte bonita en la que te recuerdo que cada que veo tus ojitos me derrito y me muero, me muero y es por amor, por que no importa que hay pasado que hayamos vivido, cuanto hayamos pasado, me sigues encantando y sigo muy enamorado de ti, sigo tragado de cachetes, de la mujer tan chimba que eres, tambien te digo que estoy orgulloso y sabes que eres mi ejemplo a seguir, Nicollita Davidsito aun se muere por ti y te va a recuperar por que te ama como no imaguinas. \n\nCon todo mi Amor,\nDavidsito"
+        noteBody: "Mi Nicollita,\n\nHoy Nicollita es una carta y una carta para decirte perdon, la he embarrado y no soporto ahora que no puedo besarte, no puedo tratarte como mi novia, me duele pero es lo que me gane, pero no importa porque sin importa que voy a luchar por ti y a decirte que voy a mejorar, voy a hacerle con toda para poder estar otra vez a tu ladito, para que vuelvas a confiar en mi, para que veas que puedo ser tu hombre, aunque se que no puedo arreglar nada con palabras lo hare con echos.\n\nEsta es la parte bonita en la que te recuerdo que cada que veo tus ojitos me derrito y me muero, me muero y es por amor, por que no importa que hay pasado que hayamos vivido, cuanto hayamos pasado, me sigues encantando y sigo muy enamorado de ti, sigo tragado de cachetes, de la mujer tan chimba que eres, tambien te digo que estoy orgulloso y sabes que eres mi ejemplo a seguir, Nicollita Davidsito aun se muere por ti y te va a recuperar por que te ama como no imaguinas.\n\nCon todo mi Amor,\nDavidsito"
     },
     
     {
         day: 5,
         type: "photo",
-        title: "Uno de mis momentos favoritos",
-        mediaUrl: "assets/img/dia5.jpg",
-        message: "De todas las fotos que tenemos, esta siempre me devuelve exactamente a cómo me sentía ese día.",
+        title: "Un collage de nostros y este tiempo",
+        mediaUrl: "assets/Dia5.png",
+        message: "Tenemos muchas fotos y todas las que veas te traeran un recuerdo especial.",
         dateLabel: "5 de Diciembre"
     },
     {
