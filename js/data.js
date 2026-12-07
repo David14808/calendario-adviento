@@ -53,9 +53,9 @@ const DAYS_DATA = [
     {
         day: 6,
         type: "note",
-        title: "3 cosas que admiro de ti",
-        noteBody: "1. Tu forma de resolver todo incluso en los días pesados.\n2. Cómo haces que cualquier plan sencillo se vuelva el mejor momento de la semana.\n3. La paz que me das cuando estamos juntos.",
-        message: "Solo quería dejártelo por escrito para que nunca se te olvide.",
+        title: "Cosas que admiro de ti",
+        noteBody: "1. Tu forma de saber resolver todo apesar de los dias que son pesados, siemrpe sabes como solucionar todo.\n2. Cómo haces que todos los planes sean divertidos, podemos ir caminando y siempre sera divertido, mejoras mis dias siempre.\n3. La paz que me das cuando estamos juntos. \n 4 Como siempre eres preciosa, no se como le haces para ser siempre tan linda, sin importar como estes despidnada o recien levantada siempre estas preciosa. \n La lista podria ser infinita pero lo que te digo es que eres la mejor en todo lo que haces y que sin importar que siempre estare orgulloso de ti, te admiro y siempre quiero estar a tu ladido.",
+        message: "Te lo escribon para que lo recuerdes siempre mi niña.",
         dateLabel: "6 de Diciembre"
     },
     {
