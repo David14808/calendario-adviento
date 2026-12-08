@@ -64,8 +64,8 @@ const DAYS_DATA = [
         type: "coupon",
         title: "Noche de Velitas",
         couponCode: "VELITAS-07",
-        couponDetail: "Vale por una noche de velitas juntos: buena música, algo rico de tomar y pedir nuestros deseos para el próximo año.",
-        message: "Hoy prendemos una velita por todo lo bonito que hemos construido y lo que viene.",
+        couponDetail: "Valido para prender una velita juntos y pedir un deseo juntos mi vida.",
+        message: "Hoy prendemos una velita por todo lo bonito que hemos construido y lo que viene juntos Nicollita.",
         dateLabel: "7 de Diciembre ★"
     },
     {
