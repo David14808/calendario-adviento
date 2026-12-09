@@ -68,12 +68,12 @@ const DAYS_DATA = [
         message: "Hoy prendemos una velita por todo lo bonito que hemos construido y lo que viene juntos Nicollita.",
         dateLabel: "7 de Diciembre ★"
     },
-    {
+   {
         day: 8,
         type: "video",
         title: "Un recuerdo en movimiento",
-        mediaUrl: "assets/video/dia8.mp4",
-        message: "Imposible ver este clip sin reírme. Gracias por estos momentos.",
+        mediaUrl: "assets/video.mp4",
+        message: "Un bonito recuerdo lindo de tantos tan bonitos que tenemos.",
         dateLabel: "8 de Diciembre"
     },
     {
