@@ -81,8 +81,8 @@ const DAYS_DATA = [
         type: "link",
         title: "Nuestra playlist",
         linkText: "Abrir Playlist",
-        linkUrl: "https://open.spotify.com",
-        message: "Armé esta lista con canciones que tienen tu nombre escrito por todos lados.",
+        linkUrl: "https://open.spotify.com/playlist/356PqIWjhcmrGaI3cYxetC?si=C5-99xIUQqa4ZUYCH-IsVg&utm_source=copy-link&pi=1BEOR-RWTI65h&sci=spotify%3Acard-config%3A3Yto4A5ZzajlaRRapWPRrn",
+        message: "Recuerdas nuestra playlist hoy te la dejo para que recuerdes nuestros momentos evhadnon chismesito en la moto, la idea es volver a escucharla y disfrutar otra vez esos momentos.",
         dateLabel: "9 de Diciembre"
     },
     {
