@@ -88,18 +88,18 @@ const DAYS_DATA = [
     {
         day: 10,
         type: "audio",
-        title: "Un pensamiento rápido",
-        mediaUrl: "assets/audio/dia10.mp3",
-        message: "Un audio cortico para acompañarte hoy en el camino.",
+        title: "Estoy orgulloso de ti",
+        mediaUrl: "assets/audioDiez.mp3",
+        message: "Un audio pararecordate quien eres.",
         dateLabel: "10 de Diciembre"
     },
     {
         day: 11,
         type: "coupon",
-        title: "Tarde de películas sin discusiones",
+        title: "Tarde de películas con tu mi niña",
         couponCode: "CINE-11",
-        couponDetail: "Tú eliges la película (o maratón), yo pongo las crispetas y la comida.",
-        message: "Prometo no dormirme a la mitad.",
+        couponDetail: "Bueno mi amor te propongo una tarde de pelis, tu escoges la peli o si quiers hacer maraton tu lo escoges mi vida",
+        message: "El que se duerma es gay jajaja.",
         dateLabel: "11 de Diciembre"
     },
     {
