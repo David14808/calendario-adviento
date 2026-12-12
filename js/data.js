@@ -104,10 +104,10 @@ const DAYS_DATA = [
     },
     {
         day: 12,
-        type: "photo",
-        title: "Esta sonrisa",
-        mediaUrl: "assets/img/dia12.jpg",
-        message: "Mi vista favorita en cualquier lugar.",
+        type: "note",
+        title: "Para los días pesados",
+        noteBody: "Mi Nicollita,\n\nHoy te dejo esta notica se que hay dias duros en los que sientes que no puedes con mas, pero hay que bocas que vallar y seguir adelante, no importa la sircunstacia ni el problema, tu apoyo siemrpre estara aca una note simple pero pa recordarte que puedes con todo y eres la mejor mi amor.\n\nVe a tu ritmo, respira con calma y recuerda lo fuerte y capaz que eres, incluso en los días en que sientas que te cuesta más. Aquí estoy para acompañarte, con amor y con ganas de que hoy tengas un respiro.\n\nTe amo mucho,\nDavidsito",
+        message: "Un pequeño abrazo en forma de palabras para cuando lo necesites.",
         dateLabel: "12 de Diciembre"
     },
     {
