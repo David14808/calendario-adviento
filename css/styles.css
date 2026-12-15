@@ -301,7 +301,7 @@ body::after {
     background: linear-gradient(170deg, #272038 0%, #191526 100%);
     border: 1.5px solid var(--border-gold-strong);
     border-radius: 22px;
-    max-width: 530px;
+    max-width: 600px;
     width: 100%;
     padding: 2.35rem 2rem;
     position: relative;
@@ -368,14 +368,34 @@ body::after {
 }
 
 /* Contenido del modal */
-.media-wrapper img,
+.media-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.media-wrapper img {
+    width: auto;
+    max-width: 100%;
+    max-height: 68vh;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid var(--border-gold-soft);
+    object-fit: contain;
+    display: block;
+}
+
 .media-wrapper video {
     width: 100%;
     border-radius: 14px;
     border: 1px solid var(--border-gold-soft);
-    max-height: 370px;
-    object-fit: cover;
+    max-height: 62vh;
+    object-fit: contain;
     display: block;
+    background: #0e0b16;
 }
 
 .coupon-box {
@@ -437,6 +457,16 @@ body::after {
     font-style: italic;
     line-height: 1.68;
     color: var(--gold-bright);
+}
+
+/* Caligrafía especial para la carta del Día 4 */
+.carta-caligrafia,
+.carta-caligrafia p {
+    font-family: 'Great Vibes', cursive;
+    font-style: normal;
+    font-size: clamp(1.75rem, 3.4vw, 2.4rem);
+    line-height: 1.45;
+    color: #f5d89c;
 }
 
 .audio-box {
@@ -541,13 +571,7 @@ body::after {
     .day-card.featured {
         grid-column: span 2;
     }
-
- .carta-caligrafia,
-.carta-caligrafia p {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(1.7rem, 3.3vw, 2.35rem);
-    line-height: 1.45;
-    color: #f5d89c;
-}
-
+    .modal-card {
+        padding: 1.85rem 1.35rem;
+    }
 }

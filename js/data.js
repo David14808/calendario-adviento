@@ -121,11 +121,10 @@ const DAYS_DATA = [
     },
     {
         day: 14,
-        type: "coupon",
-        title: "Desayuno sin afán",
-        couponCode: "BRUNCH-14",
-        couponDetail: "Vale por un desayuno o brunch donde quieras, sin madrugar.",
-        message: "Porque los fines de semana contigo saben mejor.",
+        type: "photo",
+        title: "La noche se puso bonita pero no tanto como tu.",
+        mediaUrl: "assets/estelar.png",
+        message: "Hoy te traigo algo distinto y tal vez raro pero el día que nos conocimos el cielo estaba asi de lindo pero no tan lindo como mi morenita de blusa moradita y ojitos lindos.",
         dateLabel: "14 de Diciembre"
     },
     {
