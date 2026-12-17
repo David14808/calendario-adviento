@@ -136,12 +136,11 @@ const DAYS_DATA = [
         message: "Esta es para que recuerdes que te amo y no se como explicarte todo lo que siento mi niña.",
         dateLabel: "15 de Diciembre"
     },
-    {
+   {
         day: 16,
-        type: "audio",
-        title: "Mitad de mes",
-        mediaUrl: "assets/audio/dia16.mp3",
-        message: "Ya llegamos a la mitad del calendario. Escucha esto.",
+        type: "sunflowers",
+        title: "Unos girasoles para ti 🌻",
+        message: "Hoy a mitad de mes te quiero dar este ramito de girasoles, se que te gustan y prontico saldra de la pantalla re amo,\nEres el amor de mi vida.\nDavidsito. ",
         dateLabel: "16 de Diciembre"
     },
     {
