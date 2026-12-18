@@ -143,22 +143,22 @@ const DAYS_DATA = [
         message: "Hoy a mitad de mes te quiero dar este ramito de girasoles, se que te gustan y prontico saldra de la pantalla re amo,\nEres el amor de mi vida.\nDavidsito. ",
         dateLabel: "16 de Diciembre"
     },
-    {
+     {
         day: 17,
-        type: "photo",
-        title: "Un día cualquiera que fue perfecto",
-        mediaUrl: "assets/img/dia17.jpg",
-        message: "No necesitábamos nada extraordinario para pasarla increíble.",
-        dateLabel: "17 de Diciembre"
-    },
-    {
-        day: 18,
         type: "coupon",
-        title: "Masaje relajante (sin límite de tiempo)",
+        title: "Masajito Nicollitaa",
         couponCode: "RELAX-18",
-        couponDetail: "Vale por un masaje de espalda y hombros para quitar todo el estrés de diciembre.",
-        message: "Redimible hoy mismo antes de dormir.",
+        couponDetail: "Valido para un masaje relajante con todos los poderes y sin excusas.",
+        message: "Se redime cuando lo necesites mi amor y valido para dos masajitos.",
         dateLabel: "18 de Diciembre"
+    },
+       {
+        day: 18,
+        type: "note",
+        title: "Lo que más me gusta de nosotros",
+        noteBody: "Me encanta .",
+        message: "Gracias por ser mi equipo.",
+        dateLabel: "19 de Diciembre"
     },
     {
         day: 19,
