@@ -515,6 +515,131 @@ body::after {
     box-shadow: 0 0 24px rgba(230, 185, 99, 0.35);
 }
 
+/* Escenario animado de girasoles (Día 16) */
+.sunflower-stage {
+    position: relative;
+    width: 100%;
+    height: 330px;
+    background: radial-gradient(circle at 50% 45%, rgba(255, 227, 163, 0.14) 0%, rgba(22, 19, 33, 0.92) 72%);
+    border: 1px solid var(--border-gold-soft);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.bouquet-svg {
+    width: 100%;
+    max-width: 310px;
+    height: auto;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+    animation: bouquetFloat 4.5s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+/* Movimiento suave de cada girasol con la brisa */
+.flower .petals {
+    animation: petalBreeze 5s ease-in-out infinite;
+}
+.f1 .petals { animation-delay: 0s; }
+.f2 .petals { animation-delay: 0.8s; }
+.f3 .petals { animation-delay: 1.5s; }
+.f4 .petals { animation-delay: 0.4s; }
+.f5 .petals { animation-delay: 1.2s; }
+
+/* Etiqueta colgando suavemente */
+.gift-tag {
+    animation: tagSwing 3.5s ease-in-out infinite;
+}
+
+/* Destellos dorados flotando */
+.sparkle {
+    position: absolute;
+    color: var(--gold-bright);
+    font-size: 1.05rem;
+    pointer-events: none;
+    text-shadow: 0 0 10px rgba(255, 227, 163, 0.85);
+    animation: twinkleFloat 3.2s ease-in-out infinite;
+}
+
+.s1 { top: 18%; left: 20%; animation-delay: 0s; }
+.s2 { top: 15%; right: 22%; animation-delay: 0.9s; }
+.s3 { top: 45%; left: 14%; animation-delay: 1.7s; font-size: 0.85rem; }
+.s4 { top: 42%; right: 15%; animation-delay: 2.3s; }
+.s5 { bottom: 22%; left: 24%; animation-delay: 1.2s; font-size: 0.8rem; }
+
+@keyframes bouquetFloat {
+    0%, 100% { transform: rotate(-1.5deg) translateY(0px); }
+    50% { transform: rotate(1.5deg) translateY(-5px); }
+}
+
+@keyframes petalBreeze {
+    0%, 100% { transform: rotate(-4deg) scale(1); }
+    50% { transform: rotate(4deg) scale(1.03); }
+}
+
+@keyframes tagSwing {
+    0%, 100% { transform: translate(215px, 266px) rotate(10deg); }
+    50% { transform: translate(215px, 266px) rotate(17deg); }
+}
+
+@keyframes twinkleFloat {
+    0%, 100% { opacity: 0.25; transform: scale(0.85) translateY(0); }
+    50% { opacity: 1; transform: scale(1.2) translateY(-6px); }
+}
+
+/* Tarjeta de invitación (Día 19) */
+.invite-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0.25rem 0 0;
+    text-align: left;
+    box-shadow: none;
+}
+
+.invite-badge {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 0.35rem;
+}
+
+.invite-movie {
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 0.45rem;
+}
+
+.invite-text {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 0.85rem;
+}
+
+.invite-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.9rem;
+    justify-content: flex-start;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    border-top: none;
+    padding-top: 0;
+}
+
 /* Toast */
 .toast {
     position: fixed;
@@ -573,5 +698,8 @@ body::after {
     }
     .modal-card {
         padding: 1.85rem 1.35rem;
+    }
+    .sunflower-stage {
+        height: 270px;
     }
 }

@@ -11,7 +11,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const isPreviewParam = urlParams.get("preview") === "true";
 
     let openedDays = JSON.parse(localStorage.getItem("adviento_opened_days")) || [];
-    let devMode = Boolean(isPreviewParam || (typeof CALENDAR_CONFIG !== "undefined" && CALENDAR_CONFIG.unlockAllForTesting));
+    let devMode = Boolean(
+        isPreviewParam ||
+        (typeof CALENDAR_CONFIG !== "undefined" && CALENDAR_CONFIG.unlockAllForTesting)
+    );
 
     if (devToggleBtn) {
         devToggleBtn.textContent = devMode ? "Modo Prueba: ON (Todo abierto)" : "Modo Prueba: OFF";
@@ -38,7 +41,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function playChime(type = "open") {
         try {
-            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            const ctx = new AudioCtx();
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.connect(gain);
@@ -75,6 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function renderCalendar() {
+        if (!gridContainer || typeof DAYS_DATA === "undefined") return;
         gridContainer.innerHTML = "";
         const maxDay = getMaxUnlockedDay();
 
@@ -90,7 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
             card.innerHTML = `
                 <div class="card-top">
                     <span class="day-number">${item.day < 10 ? "0" + item.day : item.day}</span>
-                    ${item.featured ? '<span class="featured-star">✦</span>' : ''}
+                    ${item.featured ? '<span class="featured-star">✦</span>' : ""}
                 </div>
                 <div class="card-bottom">
                     <span class="day-status">
@@ -128,6 +134,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function openModal(item) {
+        if (!item || !modal || !modalBody) return;
+
         let mediaHTML = "";
         const useCalligraphy = Boolean(item.calligraphy || item.type === "letter");
         const calligraphyClass = useCalligraphy ? "carta-caligrafia" : "";
@@ -183,10 +191,28 @@ document.addEventListener("DOMContentLoaded", () => {
                     <p class="${calligraphyClass}">${formattedNote}</p>
                 </div>
             `;
+        } else if (item.type === "invite") {
+            const rawText = item.noteBody || item.message || "";
+            const formattedInvite = rawText.replace(/\n/g, "<br>");
+            mediaHTML = `
+                <div class="invite-card">
+                    <span class="invite-badge">${item.inviteBadge || "INVITACIÓN ESPECIAL"}</span>
+                    <div class="invite-movie">${item.inviteMovie || "Función Especial"}</div>
+                    <p class="invite-text ${calligraphyClass}">${formattedInvite}</p>
+                    <div class="invite-meta">
+                        <span>📅 ${item.dateLabel}</span>
+                        <span>🍿 ${item.invitePlan || "Plan en el cine"}</span>
+                    </div>
+                </div>
+            `;
         } else if (item.type === "sunflowers") {
             mediaHTML = `
                 <div class="sunflower-stage">
                     <div class="sparkle s1">✦</div>
+                    <div class="sparkle s2">✦</div>
+                    <div class="sparkle s3">✧</div>
+                    <div class="sparkle s4">✦</div>
+                    <div class="sparkle s5">✧</div>
 
                     <svg class="bouquet-svg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
                         <polygon points="180,310 75,110 180,65 285,110" fill="#c89d6c" opacity="0.9"/>
@@ -292,7 +318,12 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
         }
 
-        const showFooterMessage = item.message && item.type !== "letter" && !(item.type === "note" && item.noteBody);
+        const showFooterMessage =
+            item.message &&
+            item.type !== "letter" &&
+            item.type !== "invite" &&
+            !(item.type === "note" && item.noteBody);
+
         const footerMessageHTML = showFooterMessage
             ? `<p class="modal-message ${calligraphyClass}">${item.message.replace(/\n/g, "<br>")}</p>`
             : "";
@@ -309,8 +340,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const copyBtn = modalBody.querySelector(".coupon-code-btn");
         if (copyBtn) {
             copyBtn.addEventListener("click", () => {
-                navigator.clipboard.writeText(copyBtn.dataset.code);
-                showToast("Código copiado: " + copyBtn.dataset.code);
+                const code = copyBtn.dataset.code || "";
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(code).catch(() => {});
+                }
+                showToast("Código copiado: " + code);
             });
         }
 
@@ -318,6 +352,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function closeModal() {
+        if (!modal || !modalBody) return;
         modal.classList.remove("active");
         const media = modalBody.querySelector("video, audio");
         if (media) media.pause();

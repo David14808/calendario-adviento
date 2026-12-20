@@ -155,17 +155,20 @@ const DAYS_DATA = [
        {
         day: 18,
         type: "note",
-        title: "Lo que más me gusta de nosotros",
-        noteBody: "Me encanta .",
-        message: "Gracias por ser mi equipo.",
+        title: "Un día duro",
+        noteBody: "Se que es un dia duro por que inicias una nueva etepa y se que sera para bien, no tienes que ponerte triste ni creer que vas a decaer vas a lograr mucho porque tambien se lo fuerte que eres, te amo y estare a tu lado en este proceso tan grande que vas a lograr, eres la mejor y el limite es el cielo mi niña.",
+        message: "No estaras sola nunca mi amor.",
         dateLabel: "19 de Diciembre"
     },
-    {
+   {
         day: 19,
-        type: "note",
-        title: "Lo que más me gusta de nosotros",
-        noteBody: "Que podemos reírnos de cualquier tontería durante horas y al segundo siguiente hablar en serio de la vida. Esa complicidad no se encuentra fácil.",
-        message: "Gracias por ser mi equipo.",
+        type: "invite",
+        title: "Una invitacion para ver Doomsday",
+        inviteBadge: "INVITACIÓN ESPECIAL • CINE",
+        inviteMovie: "Avengers: Doomsday",
+        invitePlan: "Palomitas, besos en el cine y tu compañía",
+        noteBody: "Hoy si todo sale como lo planee vamos a ir a ver la peli mi amor y me da mucha alegria porque contigo vi spider-man y es bonito compartir estas cosas a tu ladito te amo y vamos por nuestro plan favorito palomitas y besos en el cine jiji.",
+        message: "Gracias por estar a mi ladito.",
         dateLabel: "19 de Diciembre"
     },
     {
