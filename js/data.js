@@ -171,12 +171,12 @@ const DAYS_DATA = [
         message: "Gracias por estar a mi ladito.",
         dateLabel: "19 de Diciembre"
     },
-    {
+ {
         day: 20,
-        type: "video",
-        title: "Detrás de cámaras",
-        mediaUrl: "assets/video/dia20.mp4",
-        message: "Otro video guardado en mi galería que vale oro.",
+        type: "photo",
+        title: "Tu y solo tu",
+        mediaUrl: "assets/nicollita.jpg",
+        message: "Esta eres tu mi amor asi en toda hermosa, divertida, especial, unica eres unica en todos loas aspectos mi amor y eso te hace especial, nunca me voy a cansar de decirte lo especial que eres y sobre todo lo orgulloso que estoy de ti, lo enamorado que estoy de ti, te amo y siemrpre quiero verte asi, con alegria, sinedo unica, siendo tu como siempre sin importar que mi amor, con tus alas vas a llegar muy lejos, algo que me han dicho toda la vida es que el cielo es el limite pero no tu limite, sin importqr que vas a llegar lejos, vas a tener todo eso que quieres tu mi amor, todo eso que te propongas lo vas a lograr, perdon si repito esto mucho pero es que eres unica en este mundo y nada ni nadie podra contigo mi vida.",
         dateLabel: "20 de Diciembre"
     },
     {
