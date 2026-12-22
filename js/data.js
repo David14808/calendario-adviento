@@ -182,10 +182,10 @@ const DAYS_DATA = [
     {
         day: 21,
         type: "link",
-        title: "Para el tráfico o el camino",
+        title: "Una cancion por que sabes bien que te amoo",
         linkText: "Reproducir ahora",
-        linkUrl: "https://open.spotify.com",
-        message: "Para que el trayecto de hoy se te haga más corto.",
+        linkUrl: "https://open.spotify.com/track/4CYeId6mLAasOb6o0NCz4Y?si=spRC3wt5TXSTPn6ww5m2bA&utm_source=copy-link",
+        message: "Para el camino y te desestreses y pienses en mi te amo nicollita.",
         dateLabel: "21 de Diciembre"
     },
     {
