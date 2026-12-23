@@ -190,12 +190,10 @@ const DAYS_DATA = [
     },
     {
         day: 22,
-        type: "coupon",
-        title: "Salida improvisada",
-        couponCode: "RUTA-22",
-        couponDetail: "Vale por dar una vuelta sin rumbo fijo, buena música y parar a comer algo rico.",
-        message: "Tú pones la música, yo manejo.",
-        dateLabel: "22 de Diciembre"
+        type: "draw",
+        title: "Pinta algo para desestresarte",
+        dateLabel: "22 de Diciembre",
+        message: "Puedes pintar o que tu quieras y cuando termines le das al botoncito de guardar y se descargara, puedes dibujar las veces que quieras y lo que quieras mi amor te amooo."
     },
     {
         day: 23,
@@ -259,7 +257,7 @@ const DAYS_DATA = [
     {
         day: 30,
         type: "coupon",
-        title: "Un deseo libre para enero",
+        title: "Un deseo libre para||    enero",
         couponCode: "ENERO-30",
         couponDetail: "Un comodín abierto para cualquier plan que quieras hacer en enero. Tú mandas.",
         message: "Para que diciembre no se acabe del todo.",

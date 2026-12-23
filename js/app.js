@@ -316,6 +316,30 @@ document.addEventListener("DOMContentLoaded", () => {
                     </svg>
                 </div>
             `;
+        } else if (item.type === "draw") {
+            mediaHTML = `
+                <div class="draw-stage">
+                    <div class="draw-toolbar">
+                        <div class="color-swatches">
+                            <button type="button" class="swatch active" data-color="#ffe3a3" style="background:#ffe3a3;" title="Dorado"></button>
+                            <button type="button" class="swatch" data-color="#fbf6f4" style="background:#fbf6f4;" title="Blanco"></button>
+                            <button type="button" class="swatch" data-color="#ecc4bc" style="background:#ecc4bc;" title="Rosa"></button>
+                            <button type="button" class="swatch" data-color="#e05a6d" style="background:#e05a6d;" title="Rojo"></button>
+                            <button type="button" class="swatch" data-color="#6ba662" style="background:#6ba662;" title="Verde"></button>
+                            <button type="button" class="swatch" data-color="#7ec8e3" style="background:#7ec8e3;" title="Azul"></button>
+                        </div>
+                        <label class="brush-control">
+                            <span>Pincel</span>
+                            <input type="range" id="brush-size" min="2" max="18" value="5">
+                        </label>
+                    </div>
+                    <canvas id="draw-canvas" width="480" height="300"></canvas>
+                    <div class="draw-actions">
+                        <button type="button" class="draw-btn" id="clear-canvas-btn">Borrar</button>
+                        <button type="button" class="rose-btn draw-save-btn" id="save-canvas-btn">Guardar dibujo ↓</button>
+                    </div>
+                </div>
+            `;
         }
 
         const showFooterMessage =
@@ -336,6 +360,97 @@ document.addEventListener("DOMContentLoaded", () => {
             ${mediaHTML}
             ${footerMessageHTML}
         `;
+
+        const canvas = modalBody.querySelector("#draw-canvas");
+        if (canvas && item.type === "draw") {
+            const ctx = canvas.getContext("2d");
+            const swatches = modalBody.querySelectorAll(".swatch");
+            const brushInput = modalBody.querySelector("#brush-size");
+            const clearBtn = modalBody.querySelector("#clear-canvas-btn");
+            const saveBtn = modalBody.querySelector("#save-canvas-btn");
+
+            let drawing = false;
+            let currentColor = "#ffe3a3";
+            let currentSize = brushInput ? Number(brushInput.value) : 5;
+
+            ctx.fillStyle = "#161321";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+
+            function getPos(e) {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: (clientX - rect.left) * scaleX,
+                    y: (clientY - rect.top) * scaleY
+                };
+            }
+
+            function startDraw(e) {
+                drawing = true;
+                const pos = getPos(e);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
+                e.preventDefault();
+            }
+
+            function moveDraw(e) {
+                if (!drawing) return;
+                const pos = getPos(e);
+                ctx.strokeStyle = currentColor;
+                ctx.lineWidth = currentSize;
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+                e.preventDefault();
+            }
+
+            function endDraw() {
+                drawing = false;
+            }
+
+            canvas.addEventListener("mousedown", startDraw);
+            canvas.addEventListener("mousemove", moveDraw);
+            window.addEventListener("mouseup", endDraw);
+
+            canvas.addEventListener("touchstart", startDraw, { passive: false });
+            canvas.addEventListener("touchmove", moveDraw, { passive: false });
+            canvas.addEventListener("touchend", endDraw);
+
+            swatches.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    swatches.forEach((b) => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    currentColor = btn.dataset.color || "#ffe3a3";
+                });
+            });
+
+            if (brushInput) {
+                brushInput.addEventListener("input", () => {
+                    currentSize = Number(brushInput.value);
+                });
+            }
+
+            if (clearBtn) {
+                clearBtn.addEventListener("click", () => {
+                    ctx.fillStyle = "#161321";
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                });
+            }
+
+            if (saveBtn) {
+                saveBtn.addEventListener("click", () => {
+                    const link = document.createElement("a");
+                    link.download = "dibujo-dia-22.png";
+                    link.href = canvas.toDataURL("image/png");
+                    link.click();
+                    showToast("Dibujo guardado");
+                });
+            }
+        }
 
         const copyBtn = modalBody.querySelector(".coupon-code-btn");
         if (copyBtn) {
