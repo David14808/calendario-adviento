@@ -80,7 +80,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function renderCalendar() {
-        if (!gridContainer || typeof DAYS_DATA === "undefined") return;
+        if (!gridContainer) return;
+        if (typeof DAYS_DATA === "undefined") {
+            gridContainer.innerHTML = `<p class="subtitle">No se pudo cargar el contenido del calendario (revisa js/data.js).</p>`;
+            return;
+        }
         gridContainer.innerHTML = "";
         const maxDay = getMaxUnlockedDay();
 
@@ -189,6 +193,20 @@ document.addEventListener("DOMContentLoaded", () => {
             mediaHTML = `
                 <div class="note-paper ${calligraphyClass}">
                     <p class="${calligraphyClass}">${formattedNote}</p>
+                </div>
+            `;
+        } else if (item.type === "postcard") {
+            const rawText = item.noteBody || item.message || "";
+            const formattedPostcard = rawText.replace(/\n/g, "<br>");
+            mediaHTML = `
+                <div class="postcard-note">
+                    <div class="postcard-top">
+                        <span class="postcard-from">${item.postcardFrom || "Para ti"}</span>
+                        <span class="postcard-stamp">${item.postcardStamp || "23 · DIC"}</span>
+                    </div>
+                    <div class="postcard-body ${calligraphyClass}">
+                        <p class="${calligraphyClass}">${formattedPostcard}</p>
+                    </div>
                 </div>
             `;
         } else if (item.type === "invite") {
@@ -346,6 +364,7 @@ document.addEventListener("DOMContentLoaded", () => {
             item.message &&
             item.type !== "letter" &&
             item.type !== "invite" &&
+            item.type !== "postcard" &&
             !(item.type === "note" && item.noteBody);
 
         const footerMessageHTML = showFooterMessage

@@ -197,11 +197,12 @@ const DAYS_DATA = [
     },
     {
         day: 23,
-        type: "audio",
-        title: "Víspera de Navidad",
-        mediaUrl: "assets/audio/dia23.mp3",
-        message: "Mañana es 24, pero hoy quería decirte algo antes.",
-        dateLabel: "23 de Diciembre"
+        type: "postcard",
+        title: "C que mas por mas",
+        dateLabel: "23 de Diciembre",
+        postcardStamp: "23 · DIC",
+        postcardFrom: "Para la mujer de mi vida",
+        noteBody: "Hoy estamos a un dia de navidad y me alegra que lo voy a compartir contigo, mas que todo y este año lo he repetido mucho pero estoy muy orgulloso de ti, todo lo que te has propuesto lo has cumplido, tienes el examen y ha sido por tu meritos, de que todo llega en si momento, los tiempo de Dios son perfectos, vas por mucho mas y lo vas a lograr todo, todo sera para ti, vas a lograr mucho esto es el inicio de muchas cosas que vas a lograr mi amor, te amo ve por mas que vas a lograr todo mi amor"
     },
     {
         day: 24,
