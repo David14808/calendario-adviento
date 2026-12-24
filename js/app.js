@@ -358,6 +358,66 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 </div>
             `;
+        } else if (item.type === "constellation") {
+            const stars = Array.isArray(item.stars) && item.stars.length ? item.stars : [];
+            const coords = [
+                { x: 14, y: 74 },
+                { x: 31, y: 44 },
+                { x: 52, y: 58 },
+                { x: 72, y: 30 },
+                { x: 88, y: 52 }
+            ];
+            const pointsAttr = stars
+                .map((_, i) => {
+                    const p = coords[i % coords.length];
+                    return `${p.x * 4},${p.y * 2.2}`;
+                })
+                .join(" ");
+
+            const starButtonsHTML = stars
+                .map((s, idx) => {
+                    const p = coords[idx % coords.length];
+                    return `
+                        <button
+                            type="button"
+                            class="constellation-star"
+                            data-star-index="${idx}"
+                            style="left:${p.x}%; top:${p.y}%;"
+                            aria-label="Estrella ${idx + 1} (${s.label || ""})"
+                        >
+                            <span class="star-dot">✦</span>
+                            <span class="star-time">${s.label || ""}</span>
+                        </button>
+                    `;
+                })
+                .join("");
+
+            const finalText = (item.noteBody || item.message || "").replace(/\n/g, "<br>");
+
+            mediaHTML = `
+                <div class="constellation-stage" id="constellation-stage">
+                    <div class="constellation-header">
+                        <span class="constellation-progress" id="constellation-progress">0 / ${stars.length} encendidas</span>
+                        ${devMode ? '<span class="constellation-dev-tag">Modo prueba: horas omitidas</span>' : ""}
+                    </div>
+                    <div class="constellation-sky">
+                        <svg class="constellation-lines" viewBox="0 0 400 220" preserveAspectRatio="none">
+                            <polyline points="${pointsAttr}" fill="none" stroke="rgba(255, 227, 163, 0.35)" stroke-width="2" stroke-dasharray="5 5" />
+                        </svg>
+                        ${starButtonsHTML}
+                    </div>
+                    <div class="constellation-readout" id="constellation-readout">
+                        Toca una estrella disponible para encenderla.
+                    </div>
+                    <div class="constellation-final" id="constellation-final" hidden>
+                        <h3 class="eve-wish-title">${item.finalTitle || "Deseo de medianoche"}</h3>
+                        <div class="constellation-final-body ${calligraphyClass}">
+                            <p class="${calligraphyClass}">${finalText}</p>
+                        </div>
+                        <button type="button" class="rose-btn" id="copy-constellation-btn">Copiar deseo</button>
+                    </div>
+                </div>
+            `;
         }
 
         const showFooterMessage =
@@ -365,6 +425,7 @@ document.addEventListener("DOMContentLoaded", () => {
             item.type !== "letter" &&
             item.type !== "invite" &&
             item.type !== "postcard" &&
+            item.type !== "constellation" &&
             !(item.type === "note" && item.noteBody);
 
         const footerMessageHTML = showFooterMessage
@@ -379,6 +440,90 @@ document.addEventListener("DOMContentLoaded", () => {
             ${mediaHTML}
             ${footerMessageHTML}
         `;
+
+        if (item.type === "constellation") {
+            const stars = Array.isArray(item.stars) ? item.stars : [];
+            const storageKey = `adviento_constellation_day_${item.day}`;
+            let litIndices = JSON.parse(localStorage.getItem(storageKey)) || [];
+
+            const starEls = modalBody.querySelectorAll(".constellation-star");
+            const progressEl = modalBody.querySelector("#constellation-progress");
+            const readoutEl = modalBody.querySelector("#constellation-readout");
+            const finalEl = modalBody.querySelector("#constellation-final");
+            const copyBtn = modalBody.querySelector("#copy-constellation-btn");
+
+            function isStarUnlocked(star) {
+                if (devMode) return true;
+                if (!star || !star.unlockAt) return true;
+                return Date.now() >= new Date(star.unlockAt).getTime();
+            }
+
+            function syncConstellationUI() {
+                let unlockedCount = 0;
+
+                starEls.forEach((btn) => {
+                    const idx = Number(btn.dataset.starIndex);
+                    const star = stars[idx];
+                    const unlocked = isStarUnlocked(star);
+                    const isLit = litIndices.includes(idx);
+
+                    if (unlocked) unlockedCount++;
+                    btn.classList.toggle("unlocked", unlocked);
+                    btn.classList.toggle("locked", !unlocked);
+                    btn.classList.toggle("lit", isLit);
+                });
+
+                if (progressEl) {
+                    progressEl.textContent = `${litIndices.length} / ${stars.length} encendidas (${unlockedCount} disponibles)`;
+                }
+
+                if (finalEl && stars.length > 0 && litIndices.length >= stars.length) {
+                    finalEl.hidden = false;
+                    finalEl.classList.add("revealed");
+                }
+            }
+
+            starEls.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const idx = Number(btn.dataset.starIndex);
+                    const star = stars[idx];
+                    if (!star) return;
+
+                    if (!isStarUnlocked(star)) {
+                        playChime("locked");
+                        btn.classList.add("shake");
+                        setTimeout(() => btn.classList.remove("shake"), 400);
+                        const msg = `Aún no llega la hora: esta estrella se abre a las ${star.label}.`;
+                        if (readoutEl) readoutEl.textContent = msg;
+                        showToast(msg);
+                        return;
+                    }
+
+                    playChime("open");
+                    if (!litIndices.includes(idx)) {
+                        litIndices.push(idx);
+                        localStorage.setItem(storageKey, JSON.stringify(litIndices));
+                    }
+
+                    if (readoutEl) {
+                        readoutEl.textContent = `✦ ${star.label}: ${star.text}`;
+                    }
+                    syncConstellationUI();
+                });
+            });
+
+            if (copyBtn) {
+                copyBtn.addEventListener("click", () => {
+                    const text = (item.noteBody || item.message || "").trim();
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(text).catch(() => {});
+                    }
+                    showToast("Deseo de medianoche copiado");
+                });
+            }
+
+            syncConstellationUI();
+        }
 
         const canvas = modalBody.querySelector("#draw-canvas");
         if (canvas && item.type === "draw") {

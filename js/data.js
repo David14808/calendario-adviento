@@ -206,12 +206,19 @@ const DAYS_DATA = [
     },
     {
         day: 24,
-        featured: true, // NOCHEBUENA
-        type: "note",
-        title: "Feliz Navidad, mi regalo favorito",
-        noteBody: "Llegó el 24 y quería que supieras que tenerte en mi vida este año ha sido el mejor regalo de todos. No importa qué haya debajo del árbol cuando ya tengo lo más importante conmigo. Gracias por cada risa, cada abrazo y cada momento compartido.",
-        message: "Feliz Nochebuena. Esta noche brindamos juntos.",
-        dateLabel: "24 de Diciembre ★"
+        type: "constellation",
+        featured: true,
+        title: "Constelación de navidad",
+        dateLabel: "24 de Diciembre ★",
+        finalTitle: "LLego la mery chrismaa",
+        noteBody: "Llegamos a la medianoche.\n\nGracias por cada momento de este año. Que lo que viene nos encuentre juntos, unidos y con ganas de seguir los dos  siempre y para siempre mi amor.",
+        stars: [
+            { label: "07:00", unlockAt: "2026-12-24T07:00:00", text: "Hoy es 24 y no se como inicar esto, solo que sera un lindo dia por que sera a tu ladito" },
+            { label: "12:00", unlockAt: "2026-12-24T12:00:00", text: "Mitad del día: ya huele a navidad, ya casi y solo dire que te amo" },
+            { label: "19:00", unlockAt: "2026-12-24T19:00:00", text: "Ya es de noche y a esta hora ya estoy a tu ladito, espero te quedes siempre" },
+            { label: "21:00", unlockAt: "2026-12-24T21:00:00", text: "A pocas horas de los campanazos y espero compartir contigo mucho mas y mas mi niña" },
+            { label: "00:00", unlockAt: "2026-12-25T00:00:00", text: "Meida noche y con esto nuestra primera navidad, te amare toda la vida gracias por estar a mi ladito mi vida" }
+        ]
     },
     {
         day: 25,

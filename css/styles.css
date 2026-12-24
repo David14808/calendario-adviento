@@ -18,7 +18,9 @@
     --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -731,6 +733,219 @@ body::after {
     cursor: pointer;
 }
 
+/* Postal distinta para la nota del Día 23 */
+.postcard-note {
+    position: relative;
+    background:
+        radial-gradient(circle at top right, rgba(190, 137, 45, 0.14), transparent 45%),
+        linear-gradient(160deg, #f6efe2 0%, #eadbc3 100%);
+    color: #2b1f1d;
+    border-radius: 16px;
+    padding: 1.5rem 1.6rem 1.7rem;
+    border: 1px solid rgba(155, 112, 52, 0.45);
+    box-shadow:
+        inset 0 0 0 6px rgba(255, 250, 240, 0.55),
+        0 14px 30px rgba(8, 6, 15, 0.45);
+    overflow: hidden;
+}
+
+.postcard-note::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(138, 102, 66, 0.14) 32px
+    );
+    pointer-events: none;
+}
+
+.postcard-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px dashed rgba(138, 102, 66, 0.4);
+}
+
+.postcard-from {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: #5c4033;
+}
+
+.postcard-stamp {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #7c4d19;
+    border: 1.5px solid rgba(124, 77, 25, 0.65);
+    border-radius: 8px;
+    padding: 0.25rem 0.55rem;
+    transform: rotate(4deg);
+}
+
+.postcard-body {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    font-weight: 600;
+    line-height: 1.65;
+    color: #2b1f1d;
+}
+
+.postcard-body.carta-caligrafia,
+.postcard-body.carta-caligrafia p {
+    color: #3a241b;
+}
+
+/* Constelación por horas (Día 24) */
+.constellation-stage {
+    border-radius: 18px;
+    padding: 1.25rem;
+    border: 1px solid var(--border-gold-strong);
+    background:
+        radial-gradient(circle at 50% 15%, rgba(255, 227, 163, 0.16), transparent 55%),
+        linear-gradient(170deg, #1b162d 0%, #110e1d 100%);
+}
+
+.constellation-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+    font-size: 0.82rem;
+    color: var(--gold-bright);
+}
+
+.constellation-dev-tag {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-gold-strong);
+    color: var(--text-secondary);
+}
+
+.constellation-sky {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    border-radius: 14px;
+    background:
+        radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.14) 0 1px, transparent 2px),
+        radial-gradient(circle at 80% 70%, rgba(255, 227, 163, 0.2) 0 1.5px, transparent 2.5px),
+        rgba(8, 6, 15, 0.65);
+    border: 1px solid rgba(255, 227, 163, 0.18);
+    overflow: hidden;
+}
+
+.constellation-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.constellation-star {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+}
+
+.constellation-star.locked {
+    opacity: 0.45;
+    color: var(--text-secondary);
+}
+
+.constellation-star.unlocked {
+    color: var(--gold-bright);
+}
+
+.constellation-star.lit .star-dot {
+    transform: scale(1.25);
+    filter: drop-shadow(0 0 12px rgba(255, 227, 163, 0.95));
+}
+
+.star-dot {
+    font-size: 1.35rem;
+    line-height: 1;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.star-time {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    background: rgba(15, 12, 24, 0.85);
+    color: var(--text-primary);
+    padding: 0.1rem 0.4rem;
+    border-radius: 6px;
+}
+
+.constellation-readout {
+    margin-top: 0.95rem;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    background: rgba(15, 12, 24, 0.65);
+    border: 1px solid rgba(255, 227, 163, 0.2);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.constellation-final {
+    margin-top: 1.1rem;
+    text-align: center;
+}
+
+.constellation-final.revealed {
+    animation: constellationFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eve-wish-title {
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    color: var(--gold-bright);
+    margin-bottom: 0.85rem;
+}
+
+.constellation-final-body {
+    text-align: left;
+    background: rgba(15, 12, 24, 0.72);
+    border-left: 3px solid var(--gold-bright);
+    border-radius: 0 14px 14px 0;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    line-height: 1.65;
+}
+
+@keyframes constellationFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
 /* Toast */
 .toast {
     position: fixed;
@@ -815,6 +1030,10 @@ body::after {
         height: 270px;
     }
 
+    .constellation-sky {
+        height: 200px;
+    }
+
     .invite-meta {
         flex-direction: column;
         align-items: flex-start;
@@ -831,80 +1050,6 @@ body::after {
         width: 100%;
         text-align: center;
     }
-}
-
-/* Postal distinta para la nota del Día 23 */
-.postcard-note {
-    position: relative;
-    background:
-        radial-gradient(circle at top right, rgba(190, 137, 45, 0.14), transparent 45%),
-        linear-gradient(160deg, #f6efe2 0%, #eadbc3 100%);
-    color: #2b1f1d;
-    border-radius: 16px;
-    padding: 1.5rem 1.6rem 1.7rem;
-    border: 1px solid rgba(155, 112, 52, 0.45);
-    box-shadow:
-        inset 0 0 0 6px rgba(255, 250, 240, 0.55),
-        0 14px 30px rgba(8, 6, 15, 0.45);
-    overflow: hidden;
-}
-
-.postcard-note::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 31px,
-        rgba(138, 102, 66, 0.14) 32px
-    );
-    pointer-events: none;
-}
-
-.postcard-top {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-    padding-bottom: 0.65rem;
-    border-bottom: 1px dashed rgba(138, 102, 66, 0.4);
-}
-
-.postcard-from {
-    font-family: var(--font-serif);
-    font-size: 1.05rem;
-    font-style: italic;
-    color: #5c4033;
-}
-
-.postcard-stamp {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    color: #7c4d19;
-    border: 1.5px solid rgba(124, 77, 25, 0.65);
-    border-radius: 8px;
-    padding: 0.25rem 0.55rem;
-    transform: rotate(4deg);
-}
-
-.postcard-body {
-    position: relative;
-    z-index: 1;
-    font-family: var(--font-serif);
-    font-size: 1.32rem;
-    font-weight: 600;
-    line-height: 1.65;
-    color: #2b1f1d;
-}
-
-.postcard-body.carta-caligrafia,
-.postcard-body.carta-caligrafia p {
-    color: #3a241b;
 }
 
 @media (max-height: 700px) {
