@@ -222,11 +222,12 @@ const DAYS_DATA = [
     },
     {
         day: 25,
-        type: "photo",
-        title: "Recuerdo de Navidad",
-        mediaUrl: "assets/img/dia25.jpg",
-        message: "Guardando este momento para siempre.",
-        dateLabel: "25 de Diciembre"
+        type: "note",
+        featured: true,
+        calligraphy: false,
+        title: "Edición Especial: ¡Feliz Navidad!",
+        dateLabel: "25 de Diciembre ★",
+        noteBody: "ÚLTIMA HORA · 00:00\n\nSe confirma oficialmente que este día llegó cargado de abrazos pendientes, besos con amor y ante todo compañia contigo que es la mejor.\n\"Gracias por haber compartido conmigo tanto tiempo te amo y estar conmigo en las buenas, en las malas y en las peores, te amo y siempre te amare que este sea el primer de muchos años.\n\"Feliz navidad amor de mi vida"
     },
     {
         day: 26,
