@@ -241,10 +241,10 @@ const DAYS_DATA = [
     {
         day: 27,
         type: "link",
-        title: "Mood fin de año",
+        title: "La ultima del año",
         linkText: "Escuchar tema",
-        linkUrl: "https://open.spotify.com",
-        message: "Para ir entrando en ambiente de cierre de año.",
+        linkUrl: "https://open.spotify.com/track/3AS2NiyobOcS454xthOByC?si=gZXbpYyhTSOBc9-G4qKnCA&utm_source=copy-link",
+        message: "Tu tienes algo que me atrapa mi amor.",
         dateLabel: "27 de Diciembre"
     },
     {
