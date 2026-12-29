@@ -250,8 +250,8 @@ const DAYS_DATA = [
     {
         day: 28,
         type: "audio",
-        title: "Lo que aprendí contigo este año",
-        mediaUrl: "assets/audio/dia28.mp3",
+        title: "Gracias por este año",
+        mediaUrl: "assets/patu.mp3",
         message: "Un audio sincero cerrando diciembre.",
         dateLabel: "28 de Diciembre"
     },
