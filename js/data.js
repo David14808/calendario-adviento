@@ -274,12 +274,20 @@ const DAYS_DATA = [
     },
     {
         day: 30,
-        type: "coupon",
-        title: "Un deseo libre para enero",
+        type: "vault",
+        title: "La caja fuerte de enero",
+        dateLabel: "30 de Diciembre",
+        vaultCode: "4917", // Cambia estos 4 dígitos por la clave que quieras
+        vaultHints: [
+            "Dígito 1: El numero de la primera vez que nos vimos",
+            "Dígito 2: El dia que te pedi que fueras mi novia en santa",
+            "Dígito 3: En estas ultimas dos van",
+            "Dígito 4: el dia que fuimos al airbnb por primera vez"
+        ],
         couponCode: "ENERO-30",
         couponDetail: "Un comodín abierto para cualquier plan que quieras hacer en enero. Tú mandas.",
-        message: "Para que diciembre no se acabe del todo.",
-        dateLabel: "30 de Diciembre"
+        noteBody: "Caja abierta, Nicollita.\n\nGuarda este código y úsalo cuando quieras para el plan de enero que más te provoque.",
+        message: "Te amoooooooo"
     },
     {
         day: 31,

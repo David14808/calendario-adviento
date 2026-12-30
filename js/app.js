@@ -466,6 +466,51 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 </div>
             `;
+        } else if (item.type === "vault") {
+            const digits = String(item.vaultCode || "1234").padStart(4, "0").slice(0, 4).split("");
+            const hints = Array.isArray(item.vaultHints) && item.vaultHints.length
+                ? item.vaultHints
+                : [
+                    "Pista 1: primer número de su clave",
+                    "Pista 2: segundo número de su clave",
+                    "Pista 3: tercer número de su clave",
+                    "Pista 4: cuarto número de su clave"
+                ];
+            const finalText = (item.noteBody || item.message || "").replace(/\n/g, "<br>");
+
+            const wheelsHTML = digits.map((_, idx) => `
+                <div class="vault-wheel">
+                    <button type="button" class="vault-step" data-dir="1" data-index="${idx}" aria-label="Subir dígito ${idx + 1}">▲</button>
+                    <div class="vault-digit" id="vault-digit-${idx}">0</div>
+                    <button type="button" class="vault-step" data-dir="-1" data-index="${idx}" aria-label="Bajar dígito ${idx + 1}">▼</button>
+                </div>
+            `).join("");
+
+            const hintsHTML = hints.map((h, idx) => `<li><strong>#${idx + 1}:</strong> ${h}</li>`).join("");
+
+            mediaHTML = `
+                <div class="vault-stage" id="vault-stage">
+                    <div class="vault-status" id="vault-status">🔒 Introduce la clave de 4 dígitos</div>
+                    <div class="vault-wheels">${wheelsHTML}</div>
+                    <ul class="vault-hints">${hintsHTML}</ul>
+                    <div class="vault-actions">
+                        <button type="button" class="rose-btn" id="unlock-vault-btn">Abrir caja fuerte</button>
+                    </div>
+                    <div class="vault-reward" id="vault-reward" hidden>
+                        <div class="coupon-box">
+                            <span class="coupon-tag">CAJA ABIERTA • COMODÍN DE ENERO</span>
+                            <p class="coupon-detail">${item.couponDetail || ""}</p>
+                            <button type="button" class="coupon-code-btn" data-code="${item.couponCode || "ENERO-30"}" title="Clic para copiar">
+                                <span>${item.couponCode || "ENERO-30"}</span>
+                                <small>Copiar código</small>
+                            </button>
+                        </div>
+                        <div class="constellation-final-body ${calligraphyClass}" style="margin-top: 1rem;">
+                            <p class="${calligraphyClass}">${finalText}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
         }
 
         const showFooterMessage =
@@ -475,6 +520,7 @@ document.addEventListener("DOMContentLoaded", () => {
             item.type !== "postcard" &&
             item.type !== "constellation" &&
             item.type !== "starhunt" &&
+            item.type !== "vault" &&
             !(item.type === "note" && item.noteBody);
 
         const footerMessageHTML = showFooterMessage
@@ -747,6 +793,72 @@ document.addEventListener("DOMContentLoaded", () => {
                         navigator.clipboard.writeText(text).catch(() => {});
                     }
                     showToast("Nota del Día 29 copiada");
+                });
+            }
+        }
+
+        if (item.type === "vault") {
+            const secret = String(item.vaultCode || "1234").padStart(4, "0").slice(0, 4);
+            const storageKey = `adviento_vault_unlocked_day_${item.day}`;
+            const stageEl = modalBody.querySelector("#vault-stage");
+            const statusEl = modalBody.querySelector("#vault-status");
+            const rewardEl = modalBody.querySelector("#vault-reward");
+            const unlockBtn = modalBody.querySelector("#unlock-vault-btn");
+            const stepBtns = modalBody.querySelectorAll(".vault-step");
+            const digitEls = [0, 1, 2, 3].map((i) => modalBody.querySelector(`#vault-digit-${i}`));
+
+            let current = [0, 0, 0, 0];
+
+            function syncDigits() {
+                digitEls.forEach((el, i) => {
+                    if (el) el.textContent = String(current[i]);
+                });
+            }
+
+            function revealVault() {
+                if (stageEl) stageEl.classList.add("unlocked");
+                if (statusEl) statusEl.textContent = "🔓 ¡Caja fuerte abierta!";
+                if (unlockBtn) unlockBtn.hidden = true;
+                stepBtns.forEach((b) => { b.disabled = true; });
+                if (rewardEl) {
+                    rewardEl.hidden = false;
+                    rewardEl.classList.add("revealed");
+                }
+            }
+
+            if (localStorage.getItem(storageKey) === "true") {
+                current = secret.split("").map(Number);
+                syncDigits();
+                revealVault();
+            }
+
+            stepBtns.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const idx = Number(btn.dataset.index);
+                    const dir = Number(btn.dataset.dir);
+                    current[idx] = (current[idx] + dir + 10) % 10;
+                    playChime("locked");
+                    syncDigits();
+                });
+            });
+
+            if (unlockBtn) {
+                unlockBtn.addEventListener("click", () => {
+                    const attempt = current.join("");
+                    if (attempt === secret) {
+                        playChime("open");
+                        localStorage.setItem(storageKey, "true");
+                        revealVault();
+                        showToast("¡Clave correcta! Comodín desbloqueado");
+                    } else {
+                        playChime("locked");
+                        if (stageEl) {
+                            stageEl.classList.add("shake");
+                            setTimeout(() => stageEl.classList.remove("shake"), 400);
+                        }
+                        if (statusEl) statusEl.textContent = "🔒 Clave incorrecta, revisa las pistas e inténtalo de nuevo.";
+                        showToast("Esa combinación no abre la caja");
+                    }
                 });
             }
         }

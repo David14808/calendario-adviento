@@ -1045,6 +1045,100 @@ body::after {
     gap: 0.75rem;
 }
 
+/* Caja fuerte interactiva (Día 30) */
+.vault-stage {
+    border-radius: 18px;
+    padding: 1.35rem;
+    border: 1.5px solid var(--border-gold-strong);
+    background: linear-gradient(170deg, #1f1933 0%, #120f1e 100%);
+    text-align: center;
+}
+
+.vault-stage.unlocked {
+    box-shadow: 0 0 28px rgba(230, 185, 99, 0.22);
+}
+
+.vault-status {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--gold-bright);
+    margin-bottom: 1.1rem;
+}
+
+.vault-wheels {
+    display: flex;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-bottom: 1.15rem;
+}
+
+.vault-wheel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.vault-step {
+    width: 48px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--border-gold-soft);
+    background: rgba(230, 185, 99, 0.1);
+    color: var(--gold-bright);
+    cursor: pointer;
+    font-size: 0.72rem;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.vault-step:hover:not(:disabled) {
+    background: var(--gold-main);
+    color: #161321;
+}
+
+.vault-step:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.vault-digit {
+    width: 54px;
+    height: 64px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-gold-strong);
+    background: #0d0a16;
+    color: var(--gold-bright);
+    font-family: var(--font-serif);
+    font-size: 2.3rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vault-hints {
+    list-style: none;
+    text-align: left;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    background: rgba(15, 12, 24, 0.65);
+    border: 1px solid rgba(255, 227, 163, 0.18);
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.vault-reward {
+    margin-top: 1.15rem;
+}
+
+.vault-reward.revealed {
+    animation: constellationFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Toast */
 .toast {
     position: fixed;
@@ -1135,6 +1229,20 @@ body::after {
 
     .starhunt-sky {
         height: 210px;
+    }
+
+    .vault-wheels {
+        gap: 0.4rem;
+    }
+
+    .vault-step {
+        width: 42px;
+    }
+
+    .vault-digit {
+        width: 46px;
+        height: 56px;
+        font-size: 1.95rem;
     }
 
     .invite-meta {
