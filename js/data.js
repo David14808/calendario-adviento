@@ -5,12 +5,13 @@ const CALENDAR_CONFIG = {
     targetMonth: 11, // 11 = Diciembre
     unlockAllForTesting: false
 };
+
 const DAYS_DATA = [
     {
         day: 1,
         type: "audio",
         title: "Para empezar diciembre",
-        mediaUrl: "assets/audioUno.mp3", 
+        mediaUrl: "assets/audioUno.mp3",
         message: "Quería que lo primero que escucharas fuera mi voz explicándote el que es esto Nicollita.",
         dateLabel: "1 de Diciembre"
     },
@@ -32,7 +33,7 @@ const DAYS_DATA = [
         message: "Úsalo hoy mismo o guárdalo para cuando necesites subir el ánimo.",
         dateLabel: "3 de Diciembre"
     },
-{
+    {
         day: 4,
         type: "letter",
         featured: true,
@@ -41,7 +42,6 @@ const DAYS_DATA = [
         calligraphy: true,
         noteBody: "Mi Nicollita,\n\nHoy Nicollita es una carta y una carta para decirte perdon, la he embarrado y no soporto ahora que no puedo besarte, no puedo tratarte como mi novia, me duele pero es lo que me gane, pero no importa porque sin importa que voy a luchar por ti y a decirte que voy a mejorar, voy a hacerle con toda para poder estar otra vez a tu ladito, para que vuelvas a confiar en mi, para que veas que puedo ser tu hombre, aunque se que no puedo arreglar nada con palabras lo hare con echos.\n\nEsta es la parte bonita en la que te recuerdo que cada que veo tus ojitos me derrito y me muero, me muero y es por amor, por que no importa que hay pasado que hayamos vivido, cuanto hayamos pasado, me sigues encantando y sigo muy enamorado de ti, sigo tragado de cachetes, de la mujer tan chimba que eres, tambien te digo que estoy orgulloso y sabes que eres mi ejemplo a seguir, Nicollita Davidsito aun se muere por ti y te va a recuperar por que te ama como no imaguinas.\n\nCon todo mi Amor,\nDavidsito"
     },
-    
     {
         day: 5,
         type: "photo",
@@ -54,7 +54,7 @@ const DAYS_DATA = [
         day: 6,
         type: "note",
         title: "Cosas que admiro de ti",
-        noteBody: "1. Tu forma de saber resolver todo apesar de los dias que son pesados, siemrpe sabes como solucionar todo.\n2. Cómo haces que todos los planes sean divertidos, podemos ir caminando y siempre sera divertido, mejoras mis dias siempre.\n3. La paz que me das cuando estamos juntos. \n 4 Como siempre eres preciosa, no se como le haces para ser siempre tan linda, sin importar como estes despidnada o recien levantada siempre estas preciosa. \n La lista podria ser infinita pero lo que te digo es que eres la mejor en todo lo que haces y que sin importar que siempre estare orgulloso de ti, te admiro y siempre quiero estar a tu ladido.",
+        noteBody: "1. Tu forma de saber resolver todo apesar de los dias que son pesados, siemrpe sabes como solucionar todo.\n2. Cómo haces que todos los planes sean divertidos, podemos ir caminando y siempre sera divertido, mejoras mis dias siempre.\n3. La paz que me das cuando estamos juntos.\n4. Como siempre eres preciosa, no se como le haces para ser siempre tan linda, sin importar como estes despidnada o recien levantada siempre estas preciosa.\n\nLa lista podria ser infinita pero lo que te digo es que eres la mejor en todo lo que haces y que sin importar que siempre estare orgulloso de ti, te admiro y siempre quiero estar a tu ladido.",
         message: "Te lo escribon para que lo recuerdes siempre mi niña.",
         dateLabel: "6 de Diciembre"
     },
@@ -68,7 +68,7 @@ const DAYS_DATA = [
         message: "Hoy prendemos una velita por todo lo bonito que hemos construido y lo que viene juntos Nicollita.",
         dateLabel: "7 de Diciembre ★"
     },
-   {
+    {
         day: 8,
         type: "video",
         title: "Un recuerdo en movimiento",
@@ -136,31 +136,31 @@ const DAYS_DATA = [
         message: "Esta es para que recuerdes que te amo y no se como explicarte todo lo que siento mi niña.",
         dateLabel: "15 de Diciembre"
     },
-   {
+    {
         day: 16,
         type: "sunflowers",
         title: "Unos girasoles para ti 🌻",
-        message: "Hoy a mitad de mes te quiero dar este ramito de girasoles, se que te gustan y prontico saldra de la pantalla re amo,\nEres el amor de mi vida.\nDavidsito. ",
+        message: "Hoy a mitad de mes te quiero dar este ramito de girasoles, se que te gustan y prontico saldra de la pantalla re amo,\nEres el amor de mi vida.\nDavidsito.",
         dateLabel: "16 de Diciembre"
     },
-     {
+    {
         day: 17,
         type: "coupon",
         title: "Masajito Nicollitaa",
-        couponCode: "RELAX-18",
+        couponCode: "RELAX-17",
         couponDetail: "Valido para un masaje relajante con todos los poderes y sin excusas.",
         message: "Se redime cuando lo necesites mi amor y valido para dos masajitos.",
-        dateLabel: "18 de Diciembre"
+        dateLabel: "17 de Diciembre"
     },
-       {
+    {
         day: 18,
         type: "note",
         title: "Un día duro",
         noteBody: "Se que es un dia duro por que inicias una nueva etepa y se que sera para bien, no tienes que ponerte triste ni creer que vas a decaer vas a lograr mucho porque tambien se lo fuerte que eres, te amo y estare a tu lado en este proceso tan grande que vas a lograr, eres la mejor y el limite es el cielo mi niña.",
         message: "No estaras sola nunca mi amor.",
-        dateLabel: "19 de Diciembre"
+        dateLabel: "18 de Diciembre"
     },
-   {
+    {
         day: 19,
         type: "invite",
         title: "Una invitacion para ver Doomsday",
@@ -171,7 +171,7 @@ const DAYS_DATA = [
         message: "Gracias por estar a mi ladito.",
         dateLabel: "19 de Diciembre"
     },
- {
+    {
         day: 20,
         type: "photo",
         title: "Tu y solo tu",
@@ -210,8 +210,8 @@ const DAYS_DATA = [
         featured: true,
         title: "Constelación de navidad",
         dateLabel: "24 de Diciembre ★",
-        finalTitle: "LLego la mery chrismaa",
-        noteBody: "Llegamos a la medianoche.\n\nGracias por cada momento de este año. Que lo que viene nos encuentre juntos, unidos y con ganas de seguir los dos  siempre y para siempre mi amor.",
+        finalTitle: "Llegó la Merry Christmas",
+        noteBody: "Llegamos a la medianoche.\n\nGracias por cada momento de este año. Que lo que viene nos encuentre juntos, unidos y con ganas de seguir los dos siempre y para siempre mi amor.",
         stars: [
             { label: "07:00", unlockAt: "2026-12-24T07:00:00", text: "Hoy es 24 y no se como inicar esto, solo que sera un lindo dia por que sera a tu ladito" },
             { label: "12:00", unlockAt: "2026-12-24T12:00:00", text: "Mitad del día: ya huele a navidad, ya casi y solo dire que te amo" },
@@ -227,7 +227,7 @@ const DAYS_DATA = [
         calligraphy: false,
         title: "Edición Especial: ¡Feliz Navidad!",
         dateLabel: "25 de Diciembre ★",
-        noteBody: "ÚLTIMA HORA · 00:00\n\nSe confirma oficialmente que este día llegó cargado de abrazos pendientes, besos con amor y ante todo compañia contigo que es la mejor.\n\"Gracias por haber compartido conmigo tanto tiempo te amo y estar conmigo en las buenas, en las malas y en las peores, te amo y siempre te amare que este sea el primer de muchos años.\n\"Feliz navidad amor de mi vida"
+        noteBody: "ÚLTIMA HORA · 00:00\n\nSe confirma oficialmente que este día llegó cargado de abrazos pendientes, besos con amor y ante todo compañia contigo que es la mejor.\n\"Gracias por haber compartido conmigo tanto tiempo te amo y estar conmigo en las buenas, en las malas y en las peores, te amo y siempre te amare que este sea el primer de muchos años.\"\nFeliz navidad amor de mi vida"
     },
     {
         day: 26,
@@ -257,16 +257,25 @@ const DAYS_DATA = [
     },
     {
         day: 29,
-        type: "photo",
-        title: "Casi cerrando el calendario",
-        mediaUrl: "assets/img/dia29.jpg",
-        message: "Ya casi llegamos al día 31, pero todavía quedan sorpresas.",
-        dateLabel: "29 de Diciembre"
+        type: "starhunt",
+        title: "Caza de Luces",
+        dateLabel: "29 de Diciembre",
+        gameGoal: 10,
+        gameDuration: 25,
+        gamePhrases: [
+            "Tienes la risa mas bonita de este mundo.",
+            "Lo mejor es ver tus cachetes todos los dias.",
+            "Lo mejor es siempre estar a tu ladito.",
+            "El te amo siempre sera lo mas puro y grande que siento por ti.",
+            "Lo mejor es verte y besarte una y mil veces."
+        ],
+        finalTitle: "Premio del Día 29",
+        noteBody: "una oblea bien rica para compartir contigo ese sera tu premio y ante todo un beso y un abrazote con mucho amor." 
     },
     {
         day: 30,
         type: "coupon",
-        title: "Un deseo libre para||    enero",
+        title: "Un deseo libre para enero",
         couponCode: "ENERO-30",
         couponDetail: "Un comodín abierto para cualquier plan que quieras hacer en enero. Tú mandas.",
         message: "Para que diciembre no se acabe del todo.",

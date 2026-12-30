@@ -946,6 +946,105 @@ body::after {
     }
 }
 
+/* Minijuego Caza de Luces (Día 29) */
+.starhunt-stage {
+    border-radius: 18px;
+    padding: 1.15rem;
+    border: 1px solid var(--border-gold-strong);
+    background: linear-gradient(170deg, #1b162d 0%, #110e1d 100%);
+}
+
+.starhunt-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gold-bright);
+    margin-bottom: 0.75rem;
+}
+
+.starhunt-sky {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 227, 163, 0.22);
+    background:
+        radial-gradient(circle at 50% 35%, rgba(255, 227, 163, 0.12), transparent 60%),
+        rgba(8, 6, 15, 0.72);
+    overflow: hidden;
+}
+
+.starhunt-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    padding: 1rem;
+    text-align: center;
+    background: rgba(13, 10, 22, 0.72);
+    backdrop-filter: blur(3px);
+    z-index: 3;
+}
+
+.starhunt-overlay[hidden] {
+    display: none;
+}
+
+.starhunt-prompt {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    max-width: 320px;
+}
+
+.hunt-star {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: transparent;
+    border: none;
+    color: var(--gold-bright);
+    font-size: 1.7rem;
+    cursor: pointer;
+    padding: 0.35rem;
+    filter: drop-shadow(0 0 10px rgba(255, 227, 163, 0.9));
+    animation: huntPop 0.25s ease-out;
+    touch-action: manipulation;
+    z-index: 1;
+}
+
+.hunt-star.caught {
+    transform: translate(-50%, -50%) scale(1.7);
+    opacity: 0;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+@keyframes huntPop {
+    from { transform: translate(-50%, -50%) scale(0.4); opacity: 0; }
+    to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.starhunt-caption {
+    margin-top: 0.85rem;
+    padding: 0.75rem 0.95rem;
+    border-radius: 12px;
+    background: rgba(15, 12, 24, 0.65);
+    border: 1px solid rgba(255, 227, 163, 0.2);
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.starhunt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
 /* Toast */
 .toast {
     position: fixed;
@@ -1034,19 +1133,26 @@ body::after {
         height: 200px;
     }
 
+    .starhunt-sky {
+        height: 210px;
+    }
+
     .invite-meta {
         flex-direction: column;
         align-items: flex-start;
         gap: 0.35rem;
     }
 
-    .draw-actions {
+    .draw-actions,
+    .starhunt-actions {
         flex-direction: column;
         align-items: stretch;
     }
 
     .draw-btn,
-    .draw-save-btn {
+    .draw-save-btn,
+    .starhunt-actions .rose-btn,
+    .starhunt-actions .draw-btn {
         width: 100%;
         text-align: center;
     }

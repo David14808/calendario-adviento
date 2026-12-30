@@ -10,7 +10,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const urlParams = new URLSearchParams(window.location.search);
     const isPreviewParam = urlParams.get("preview") === "true";
 
-    let openedDays = JSON.parse(localStorage.getItem("adviento_opened_days")) || [];
+    function readStorageArray(key) {
+        try {
+            const parsed = JSON.parse(localStorage.getItem(key));
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    let openedDays = readStorageArray("adviento_opened_days");
     let devMode = Boolean(
         isPreviewParam ||
         (typeof CALENDAR_CONFIG !== "undefined" && CALENDAR_CONFIG.unlockAllForTesting)
@@ -69,6 +78,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let toastTimeout;
+    let activeModalCleanup = null;
+
     function showToast(text) {
         if (!toast) return;
         toast.textContent = text;
@@ -139,6 +150,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function openModal(item) {
         if (!item || !modal || !modalBody) return;
+
+        if (typeof activeModalCleanup === "function") {
+            activeModalCleanup();
+            activeModalCleanup = null;
+        }
 
         let mediaHTML = "";
         const useCalligraphy = Boolean(item.calligraphy || item.type === "letter");
@@ -418,6 +434,38 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 </div>
             `;
+        } else if (item.type === "starhunt") {
+            const goal = Number(item.gameGoal) || 10;
+            const duration = Number(item.gameDuration) || 25;
+            const finalText = (item.noteBody || item.message || "").replace(/\n/g, "<br>");
+
+            mediaHTML = `
+                <div class="starhunt-stage" id="starhunt-stage">
+                    <div class="starhunt-hud">
+                        <span id="starhunt-score">Luces: 0 / ${goal}</span>
+                        <span id="starhunt-timer">${duration}s</span>
+                    </div>
+                    <div class="starhunt-sky" id="starhunt-sky">
+                        <div class="starhunt-overlay" id="starhunt-overlay">
+                            <p class="starhunt-prompt">Toca ${goal} luces doradas antes de que termine el tiempo.</p>
+                            <button type="button" class="rose-btn" id="start-starhunt-btn">Empezar caza</button>
+                        </div>
+                    </div>
+                    <div class="starhunt-caption" id="starhunt-caption">
+                        Cada luz guarda un pequeño recuerdo del año.
+                    </div>
+                    <div class="constellation-final" id="starhunt-final" hidden>
+                        <h3 class="eve-wish-title">${item.finalTitle || "Premio del Día 29"}</h3>
+                        <div class="constellation-final-body ${calligraphyClass}">
+                            <p class="${calligraphyClass}">${finalText}</p>
+                        </div>
+                        <div class="starhunt-actions">
+                            <button type="button" class="rose-btn" id="copy-starhunt-btn">Copiar nota</button>
+                            <button type="button" class="draw-btn" id="replay-starhunt-btn">Jugar de nuevo</button>
+                        </div>
+                    </div>
+                </div>
+            `;
         }
 
         const showFooterMessage =
@@ -426,6 +474,7 @@ document.addEventListener("DOMContentLoaded", () => {
             item.type !== "invite" &&
             item.type !== "postcard" &&
             item.type !== "constellation" &&
+            item.type !== "starhunt" &&
             !(item.type === "note" && item.noteBody);
 
         const footerMessageHTML = showFooterMessage
@@ -444,7 +493,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (item.type === "constellation") {
             const stars = Array.isArray(item.stars) ? item.stars : [];
             const storageKey = `adviento_constellation_day_${item.day}`;
-            let litIndices = JSON.parse(localStorage.getItem(storageKey)) || [];
+            let litIndices = readStorageArray(storageKey);
 
             const starEls = modalBody.querySelectorAll(".constellation-star");
             const progressEl = modalBody.querySelector("#constellation-progress");
@@ -525,6 +574,183 @@ document.addEventListener("DOMContentLoaded", () => {
             syncConstellationUI();
         }
 
+        if (item.type === "starhunt") {
+            const goal = Number(item.gameGoal) || 10;
+            const duration = Number(item.gameDuration) || 25;
+            const phrases = Array.isArray(item.gamePhrases) && item.gamePhrases.length
+                ? item.gamePhrases
+                : ["✦ Luz atrapada."];
+
+            const skyEl = modalBody.querySelector("#starhunt-sky");
+            const overlayEl = modalBody.querySelector("#starhunt-overlay");
+            const startBtn = modalBody.querySelector("#start-starhunt-btn");
+            const scoreEl = modalBody.querySelector("#starhunt-score");
+            const timerEl = modalBody.querySelector("#starhunt-timer");
+            const captionEl = modalBody.querySelector("#starhunt-caption");
+            const finalEl = modalBody.querySelector("#starhunt-final");
+            const copyBtn = modalBody.querySelector("#copy-starhunt-btn");
+            const replayBtn = modalBody.querySelector("#replay-starhunt-btn");
+
+            let score = 0;
+            let timeLeft = duration;
+            let finished = false;
+            let spawnInterval = null;
+            let countdownInterval = null;
+            const starTimers = new Set();
+
+            function setOverlayVisible(visible) {
+                if (!overlayEl) return;
+                overlayEl.hidden = !visible;
+                overlayEl.style.display = visible ? "flex" : "none";
+            }
+
+            function clearGameTimers() {
+                clearInterval(spawnInterval);
+                clearInterval(countdownInterval);
+                spawnInterval = null;
+                countdownInterval = null;
+                starTimers.forEach((id) => clearTimeout(id));
+                starTimers.clear();
+            }
+
+            activeModalCleanup = clearGameTimers;
+
+            function clearStars() {
+                if (!skyEl) return;
+                skyEl.querySelectorAll(".hunt-star").forEach((el) => el.remove());
+            }
+
+            function finishGame(won) {
+                if (finished) return;
+                finished = true;
+                clearGameTimers();
+                clearStars();
+
+                if (won) {
+                    playChime("open");
+                    setOverlayVisible(false);
+                    if (captionEl) captionEl.textContent = "¡Meta cumplida! Se encendió la nota del Día 29.";
+                    if (finalEl) {
+                        finalEl.hidden = false;
+                        finalEl.classList.add("revealed");
+                    }
+                } else {
+                    playChime("locked");
+                    const faltan = Math.max(0, goal - score);
+                    if (captionEl) captionEl.textContent = `Se acabó el tiempo (${score}/${goal}). Toca Reintentar.`;
+                    if (overlayEl) {
+                        overlayEl.innerHTML = `
+                            <p class="starhunt-prompt">Te faltaron ${faltan} ${faltan === 1 ? "luz" : "luces"}.</p>
+                            <button type="button" class="rose-btn" id="retry-starhunt-btn">Reintentar</button>
+                        `;
+                        setOverlayVisible(true);
+                        const retryBtn = overlayEl.querySelector("#retry-starhunt-btn");
+                        if (retryBtn) {
+                            retryBtn.addEventListener("click", (e) => {
+                                e.stopPropagation();
+                                startGame();
+                            });
+                        }
+                    }
+                }
+            }
+
+            function spawnStar() {
+                if (!skyEl || finished) return;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "hunt-star";
+                btn.textContent = Math.random() > 0.35 ? "✦" : "✧";
+                btn.style.left = `${12 + Math.random() * 76}%`;
+                btn.style.top = `${16 + Math.random() * 68}%`;
+                btn.style.zIndex = "1";
+
+                const lifetime = setTimeout(() => {
+                    starTimers.delete(lifetime);
+                    btn.remove();
+                }, 2400);
+                starTimers.add(lifetime);
+
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    if (finished) return;
+                    clearTimeout(lifetime);
+                    starTimers.delete(lifetime);
+                    btn.classList.add("caught");
+                    score += 1;
+                    playChime("open");
+
+                    if (scoreEl) scoreEl.textContent = `Luces: ${score} / ${goal}`;
+                    if (captionEl) {
+                        const phrase = phrases[(score - 1) % phrases.length];
+                        captionEl.textContent = `✦ ${phrase}`;
+                    }
+
+                    const removeTimer = setTimeout(() => {
+                        starTimers.delete(removeTimer);
+                        btn.remove();
+                    }, 180);
+                    starTimers.add(removeTimer);
+
+                    if (score >= goal) {
+                        finishGame(true);
+                    }
+                });
+
+                skyEl.appendChild(btn);
+            }
+
+            function startGame() {
+                clearGameTimers();
+                clearStars();
+                score = 0;
+                timeLeft = duration;
+                finished = false;
+
+                if (finalEl) {
+                    finalEl.hidden = true;
+                    finalEl.classList.remove("revealed");
+                }
+                setOverlayVisible(false);
+                if (scoreEl) scoreEl.textContent = `Luces: 0 / ${goal}`;
+                if (timerEl) timerEl.textContent = `${timeLeft}s`;
+                if (captionEl) captionEl.textContent = "¡Atrapando luces!";
+
+                spawnStar();
+                spawnInterval = setInterval(spawnStar, 520);
+
+                countdownInterval = setInterval(() => {
+                    timeLeft -= 1;
+                    if (timerEl) timerEl.textContent = `${Math.max(0, timeLeft)}s`;
+                    if (timeLeft <= 0) {
+                        finishGame(score >= goal);
+                    }
+                }, 1000);
+            }
+
+            if (startBtn) {
+                startBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    startGame();
+                });
+            }
+            if (replayBtn) {
+                replayBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    startGame();
+                });
+            }
+            if (copyBtn) {
+                copyBtn.addEventListener("click", () => {
+                    const text = (item.noteBody || item.message || "").trim();
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(text).catch(() => {});
+                    }
+                    showToast("Nota del Día 29 copiada");
+                });
+            }
+        }
+
         const canvas = modalBody.querySelector("#draw-canvas");
         if (canvas && item.type === "draw") {
             const ctx = canvas.getContext("2d");
@@ -576,13 +802,21 @@ document.addEventListener("DOMContentLoaded", () => {
                 drawing = false;
             }
 
+            const handleWindowMouseUp = () => endDraw();
+
             canvas.addEventListener("mousedown", startDraw);
             canvas.addEventListener("mousemove", moveDraw);
-            window.addEventListener("mouseup", endDraw);
+            window.addEventListener("mouseup", handleWindowMouseUp);
 
             canvas.addEventListener("touchstart", startDraw, { passive: false });
             canvas.addEventListener("touchmove", moveDraw, { passive: false });
             canvas.addEventListener("touchend", endDraw);
+
+            const prevCleanup = activeModalCleanup;
+            activeModalCleanup = () => {
+                if (typeof prevCleanup === "function") prevCleanup();
+                window.removeEventListener("mouseup", handleWindowMouseUp);
+            };
 
             swatches.forEach((btn) => {
                 btn.addEventListener("click", () => {
@@ -635,6 +869,10 @@ document.addEventListener("DOMContentLoaded", () => {
         modal.classList.remove("active");
         const media = modalBody.querySelector("video, audio");
         if (media) media.pause();
+        if (typeof activeModalCleanup === "function") {
+            activeModalCleanup();
+            activeModalCleanup = null;
+        }
     }
 
     if (closeModalBtn) {
