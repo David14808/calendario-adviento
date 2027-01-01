@@ -1274,4 +1274,64 @@ body::after {
     .media-wrapper video {
         max-height: 48vh;
     }
+   /* Fix definitivo de separación y alineación en Día 31 */
+.finale-stage {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.85rem !important;
+    padding: 1.75rem 1.45rem !important;
+}
+
+.finale-stage .finale-wish-box {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.95rem !important;
+    padding: 1.35rem 1.25rem !important;
+    width: 100% !important;
+}
+
+.finale-stage .finale-wish-label {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin: 0 !important;
+}
+
+.finale-stage .finale-wish-input {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 0.85rem 1rem !important;
+}
+
+.finale-stage #launch-wish-btn,
+.finale-stage .finale-wish-box .rose-btn {
+    width: 100% !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+}
+
+.finale-stage .note-paper {
+    margin: 0 !important;
+    padding: 1.75rem 1.65rem !important;
+}
+
+.finale-stage .coupon-box {
+    margin: 0 !important;
+    padding: 1.85rem 1.45rem !important;
+}
+
+@media (max-width: 520px) {
+    .finale-stage {
+        gap: 1.5rem !important;
+        padding: 1.25rem 1rem !important;
+    }
+
+    .finale-stage .note-paper {
+        padding: 1.4rem 1.2rem !important;
+    }
+}
 }

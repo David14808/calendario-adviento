@@ -467,7 +467,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
             `;
         } else if (item.type === "vault") {
-            const digits = String(item.vaultCode || "1234").padStart(4, "0").slice(0, 4).split("");
+            const digits = String(item.vaultCode || "4917").padStart(4, "0").slice(0, 4).split("");
             const hints = Array.isArray(item.vaultHints) && item.vaultHints.length
                 ? item.vaultHints
                 : [
@@ -511,6 +511,67 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 </div>
             `;
+        } else if (item.type === "finale") {
+            const capsules = Array.isArray(item.capsules) ? item.capsules : [];
+            const finalText = (item.noteBody || item.message || "").replace(/\n/g, "<br>");
+            const photoUrl = item.finalePhotoUrl || item.mediaUrl || "";
+
+            const photoBlock = photoUrl
+                ? `
+                    <div class="media-wrapper">
+                        <img src="${photoUrl}" alt="${item.title}" onerror="this.src='https://placehold.co/600x400/181312/e8c37e?text=31+DIC'">
+                    </div>
+                `
+                : "";
+
+            const capsulesHTML = capsules.map((c, i) => `
+                <button type="button" class="finale-tab ${i === 0 ? "active" : ""}" data-cap="${i}">${c.label}</button>
+            `).join("");
+
+            mediaHTML = `
+                <div class="finale-stage" id="finale-stage">
+                    <canvas id="finale-fireworks" class="finale-canvas"></canvas>
+                    <div class="finale-badge">${item.finaleBadge || "RITUAL DE MEDIANOCHE • 31 DIC"}</div>
+
+                    <div class="finale-countdown-box">
+                        <span class="finale-countdown-label" id="finale-countdown-label">Cuenta regresiva a medianoche</span>
+                        <div class="finale-countdown" id="finale-countdown">--:--:--</div>
+                        <button type="button" class="draw-btn finale-toast-btn" id="finale-toast-btn">Brindar ahora 🥂</button>
+                    </div>
+
+                    ${photoBlock}
+                    ${item.finaleQuote ? `<blockquote class="finale-quote">“${item.finaleQuote}”</blockquote>` : ""}
+
+                    ${capsules.length ? `
+                        <div class="finale-capsules">
+                            <div class="finale-tabs">${capsulesHTML}</div>
+                            <div class="finale-capsule-text" id="finale-capsule-text">${capsules[0].text}</div>
+                        </div>
+                    ` : ""}
+
+                    <div class="finale-wish-box">
+                        <label for="finale-wish-input" class="finale-wish-label">Tu deseo para el año que empieza</label>
+                        <input type="text" id="finale-wish-input" class="finale-wish-input" maxlength="140" placeholder="${item.wishPrompt || "Escribe tu deseo..."}" />
+                        <button type="button" class="rose-btn" id="launch-wish-btn">Soltar deseo al cielo ✦</button>
+                        <div class="finale-wish-released" id="finale-wish-released" hidden></div>
+                    </div>
+
+                    <div class="note-paper ${calligraphyClass}">
+                        <p class="${calligraphyClass}">${finalText}</p>
+                    </div>
+
+                    ${item.couponCode ? `
+                        <div class="coupon-box">
+                            <span class="coupon-tag">VALE DE AÑO NUEVO</span>
+                            <p class="coupon-detail">${item.couponDetail || ""}</p>
+                            <button type="button" class="coupon-code-btn" data-code="${item.couponCode}" title="Clic para copiar">
+                                <span>${item.couponCode}</span>
+                                <small>Copiar código</small>
+                            </button>
+                        </div>
+                    ` : ""}
+                </div>
+            `;
         }
 
         const showFooterMessage =
@@ -521,6 +582,7 @@ document.addEventListener("DOMContentLoaded", () => {
             item.type !== "constellation" &&
             item.type !== "starhunt" &&
             item.type !== "vault" &&
+            item.type !== "finale" &&
             !(item.type === "note" && item.noteBody);
 
         const footerMessageHTML = showFooterMessage
@@ -535,6 +597,95 @@ document.addEventListener("DOMContentLoaded", () => {
             ${mediaHTML}
             ${footerMessageHTML}
         `;
+
+        if (item.type === "draw") {
+            const canvas = modalBody.querySelector("#draw-canvas");
+            const swatches = modalBody.querySelectorAll(".swatch");
+            const brushInput = modalBody.querySelector("#brush-size");
+            const clearBtn = modalBody.querySelector("#clear-canvas-btn");
+            const saveBtn = modalBody.querySelector("#save-canvas-btn");
+
+            if (canvas) {
+                const ctx = canvas.getContext("2d");
+                ctx.fillStyle = "#161321";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                let drawing = false;
+                let color = "#ffe3a3";
+                let size = Number(brushInput?.value) || 5;
+
+                function getPos(e) {
+                    const rect = canvas.getBoundingClientRect();
+                    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                    return {
+                        x: ((clientX - rect.left) / rect.width) * canvas.width,
+                        y: ((clientY - rect.top) / rect.height) * canvas.height
+                    };
+                }
+
+                function startDraw(e) {
+                    e.preventDefault();
+                    drawing = true;
+                    const pos = getPos(e);
+                    ctx.beginPath();
+                    ctx.moveTo(pos.x, pos.y);
+                }
+
+                function moveDraw(e) {
+                    if (!drawing) return;
+                    e.preventDefault();
+                    const pos = getPos(e);
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = size;
+                    ctx.lineCap = "round";
+                    ctx.lineJoin = "round";
+                    ctx.lineTo(pos.x, pos.y);
+                    ctx.stroke();
+                }
+
+                function endDraw() {
+                    drawing = false;
+                }
+
+                canvas.addEventListener("mousedown", startDraw);
+                canvas.addEventListener("mousemove", moveDraw);
+                window.addEventListener("mouseup", endDraw);
+                canvas.addEventListener("touchstart", startDraw, { passive: false });
+                canvas.addEventListener("touchmove", moveDraw, { passive: false });
+                window.addEventListener("touchend", endDraw);
+
+                swatches.forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        swatches.forEach((s) => s.classList.remove("active"));
+                        btn.classList.add("active");
+                        color = btn.dataset.color || "#ffe3a3";
+                    });
+                });
+
+                brushInput?.addEventListener("input", () => {
+                    size = Number(brushInput.value) || 5;
+                });
+
+                clearBtn?.addEventListener("click", () => {
+                    ctx.fillStyle = "#161321";
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                });
+
+                saveBtn?.addEventListener("click", () => {
+                    const link = document.createElement("a");
+                    link.download = `dibujo-dia-${item.day}.png`;
+                    link.href = canvas.toDataURL("image/png");
+                    link.click();
+                    showToast("Dibujo guardado");
+                });
+
+                activeModalCleanup = () => {
+                    window.removeEventListener("mouseup", endDraw);
+                    window.removeEventListener("touchend", endDraw);
+                };
+            }
+        }
 
         if (item.type === "constellation") {
             const stars = Array.isArray(item.stars) ? item.stars : [];
@@ -639,371 +790,414 @@ document.addEventListener("DOMContentLoaded", () => {
 
             let score = 0;
             let timeLeft = duration;
-            let finished = false;
-            let spawnInterval = null;
-            let countdownInterval = null;
-            const starTimers = new Set();
+            let spawnTimer = null;
+            let tickTimer = null;
+            let active = false;
 
-            function setOverlayVisible(visible) {
-                if (!overlayEl) return;
-                overlayEl.hidden = !visible;
-                overlayEl.style.display = visible ? "flex" : "none";
-            }
-
-            function clearGameTimers() {
-                clearInterval(spawnInterval);
-                clearInterval(countdownInterval);
-                spawnInterval = null;
-                countdownInterval = null;
-                starTimers.forEach((id) => clearTimeout(id));
-                starTimers.clear();
-            }
-
-            activeModalCleanup = clearGameTimers;
-
-            function clearStars() {
-                if (!skyEl) return;
-                skyEl.querySelectorAll(".hunt-star").forEach((el) => el.remove());
-            }
-
-            function finishGame(won) {
-                if (finished) return;
-                finished = true;
-                clearGameTimers();
-                clearStars();
-
-                if (won) {
-                    playChime("open");
-                    setOverlayVisible(false);
-                    if (captionEl) captionEl.textContent = "¡Meta cumplida! Se encendió la nota del Día 29.";
-                    if (finalEl) {
-                        finalEl.hidden = false;
-                        finalEl.classList.add("revealed");
-                    }
-                } else {
-                    playChime("locked");
-                    const faltan = Math.max(0, goal - score);
-                    if (captionEl) captionEl.textContent = `Se acabó el tiempo (${score}/${goal}). Toca Reintentar.`;
-                    if (overlayEl) {
-                        overlayEl.innerHTML = `
-                            <p class="starhunt-prompt">Te faltaron ${faltan} ${faltan === 1 ? "luz" : "luces"}.</p>
-                            <button type="button" class="rose-btn" id="retry-starhunt-btn">Reintentar</button>
-                        `;
-                        setOverlayVisible(true);
-                        const retryBtn = overlayEl.querySelector("#retry-starhunt-btn");
-                        if (retryBtn) {
-                            retryBtn.addEventListener("click", (e) => {
-                                e.stopPropagation();
-                                startGame();
-                            });
-                        }
-                    }
-                }
+            function cleanupGame() {
+                active = false;
+                clearInterval(spawnTimer);
+                clearInterval(tickTimer);
+                skyEl?.querySelectorAll(".hunt-star").forEach((el) => el.remove());
             }
 
             function spawnStar() {
-                if (!skyEl || finished) return;
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = "hunt-star";
-                btn.textContent = Math.random() > 0.35 ? "✦" : "✧";
-                btn.style.left = `${12 + Math.random() * 76}%`;
-                btn.style.top = `${16 + Math.random() * 68}%`;
-                btn.style.zIndex = "1";
+                if (!active || !skyEl) return;
+                const star = document.createElement("button");
+                star.type = "button";
+                star.className = "hunt-star";
+                star.textContent = "✦";
+                star.style.left = `${12 + Math.random() * 76}%`;
+                star.style.top = `${16 + Math.random() * 68}%`;
 
-                const lifetime = setTimeout(() => {
-                    starTimers.delete(lifetime);
-                    btn.remove();
-                }, 2400);
-                starTimers.add(lifetime);
-
-                btn.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    if (finished) return;
-                    clearTimeout(lifetime);
-                    starTimers.delete(lifetime);
-                    btn.classList.add("caught");
-                    score += 1;
+                star.addEventListener("click", () => {
+                    if (!active || star.classList.contains("caught")) return;
+                    star.classList.add("caught");
+                    score++;
                     playChime("open");
-
                     if (scoreEl) scoreEl.textContent = `Luces: ${score} / ${goal}`;
-                    if (captionEl) {
-                        const phrase = phrases[(score - 1) % phrases.length];
-                        captionEl.textContent = `✦ ${phrase}`;
-                    }
-
-                    const removeTimer = setTimeout(() => {
-                        starTimers.delete(removeTimer);
-                        btn.remove();
-                    }, 180);
-                    starTimers.add(removeTimer);
+                    if (captionEl) captionEl.textContent = phrases[(score - 1) % phrases.length];
+                    setTimeout(() => star.remove(), 180);
 
                     if (score >= goal) {
-                        finishGame(true);
+                        cleanupGame();
+                        if (finalEl) {
+                            finalEl.hidden = false;
+                            finalEl.classList.add("revealed");
+                        }
+                        showToast("¡Completaste la caza de luces!");
                     }
                 });
 
-                skyEl.appendChild(btn);
+                skyEl.appendChild(star);
+                setTimeout(() => star.remove(), 2200);
             }
 
             function startGame() {
-                clearGameTimers();
-                clearStars();
+                cleanupGame();
                 score = 0;
                 timeLeft = duration;
-                finished = false;
-
-                if (finalEl) {
-                    finalEl.hidden = true;
-                    finalEl.classList.remove("revealed");
-                }
-                setOverlayVisible(false);
+                active = true;
+                if (finalEl) finalEl.hidden = true;
+                if (overlayEl) overlayEl.hidden = true;
                 if (scoreEl) scoreEl.textContent = `Luces: 0 / ${goal}`;
                 if (timerEl) timerEl.textContent = `${timeLeft}s`;
-                if (captionEl) captionEl.textContent = "¡Atrapando luces!";
 
                 spawnStar();
-                spawnInterval = setInterval(spawnStar, 520);
-
-                countdownInterval = setInterval(() => {
-                    timeLeft -= 1;
+                spawnTimer = setInterval(spawnStar, 750);
+                tickTimer = setInterval(() => {
+                    timeLeft--;
                     if (timerEl) timerEl.textContent = `${Math.max(0, timeLeft)}s`;
                     if (timeLeft <= 0) {
-                        finishGame(score >= goal);
+                        cleanupGame();
+                        if (overlayEl) {
+                            overlayEl.hidden = false;
+                            overlayEl.innerHTML = `
+                                <p class="starhunt-prompt">Se acabó el tiempo (${score}/${goal}). ¡Inténtalo de nuevo!</p>
+                                <button type="button" class="rose-btn" id="retry-starhunt-btn">Reintentar</button>
+                            `;
+                            overlayEl.querySelector("#retry-starhunt-btn")?.addEventListener("click", startGame);
+                        }
                     }
                 }, 1000);
             }
 
-            if (startBtn) {
-                startBtn.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    startGame();
-                });
-            }
-            if (replayBtn) {
-                replayBtn.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    startGame();
-                });
-            }
-            if (copyBtn) {
-                copyBtn.addEventListener("click", () => {
-                    const text = (item.noteBody || item.message || "").trim();
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(text).catch(() => {});
-                    }
-                    showToast("Nota del Día 29 copiada");
-                });
-            }
+            startBtn?.addEventListener("click", startGame);
+            replayBtn?.addEventListener("click", startGame);
+            copyBtn?.addEventListener("click", () => {
+                const text = (item.noteBody || item.message || "").trim();
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).catch(() => {});
+                }
+                showToast("Nota copiada");
+            });
+
+            activeModalCleanup = cleanupGame;
         }
 
         if (item.type === "vault") {
-            const secret = String(item.vaultCode || "1234").padStart(4, "0").slice(0, 4);
+            const targetCode = String(item.vaultCode || "4917").padStart(4, "0").slice(0, 4);
             const storageKey = `adviento_vault_unlocked_day_${item.day}`;
             const stageEl = modalBody.querySelector("#vault-stage");
             const statusEl = modalBody.querySelector("#vault-status");
-            const rewardEl = modalBody.querySelector("#vault-reward");
             const unlockBtn = modalBody.querySelector("#unlock-vault-btn");
+            const rewardEl = modalBody.querySelector("#vault-reward");
             const stepBtns = modalBody.querySelectorAll(".vault-step");
-            const digitEls = [0, 1, 2, 3].map((i) => modalBody.querySelector(`#vault-digit-${i}`));
 
-            let current = [0, 0, 0, 0];
+            let currentDigits = [0, 0, 0, 0];
 
-            function syncDigits() {
-                digitEls.forEach((el, i) => {
-                    if (el) el.textContent = String(current[i]);
+            function renderDigits() {
+                currentDigits.forEach((d, idx) => {
+                    const el = modalBody.querySelector(`#vault-digit-${idx}`);
+                    if (el) el.textContent = String(d);
                 });
             }
 
-            function revealVault() {
-                if (stageEl) stageEl.classList.add("unlocked");
-                if (statusEl) statusEl.textContent = "🔓 ¡Caja fuerte abierta!";
-                if (unlockBtn) unlockBtn.hidden = true;
-                stepBtns.forEach((b) => { b.disabled = true; });
+            function unlockVaultUI(alreadyUnlocked = false) {
+                currentDigits = targetCode.split("").map(Number);
+                renderDigits();
+                stageEl?.classList.add("unlocked");
+                if (statusEl) statusEl.textContent = "🔓 Caja fuerte desbloqueada";
+                if (unlockBtn) unlockBtn.disabled = true;
+                stepBtns.forEach((btn) => {
+                    btn.disabled = true;
+                });
                 if (rewardEl) {
                     rewardEl.hidden = false;
                     rewardEl.classList.add("revealed");
                 }
-            }
-
-            if (localStorage.getItem(storageKey) === "true") {
-                current = secret.split("").map(Number);
-                syncDigits();
-                revealVault();
+                if (!alreadyUnlocked) {
+                    playChime("open");
+                    showToast("¡Caja fuerte abierta!");
+                }
             }
 
             stepBtns.forEach((btn) => {
                 btn.addEventListener("click", () => {
                     const idx = Number(btn.dataset.index);
                     const dir = Number(btn.dataset.dir);
-                    current[idx] = (current[idx] + dir + 10) % 10;
+                    currentDigits[idx] = (currentDigits[idx] + dir + 10) % 10;
+                    renderDigits();
+                });
+            });
+
+            unlockBtn?.addEventListener("click", () => {
+                const attempt = currentDigits.join("");
+                if (attempt === targetCode) {
+                    localStorage.setItem(storageKey, "true");
+                    unlockVaultUI(false);
+                } else {
                     playChime("locked");
-                    syncDigits();
-                });
+                    stageEl?.classList.add("shake");
+                    setTimeout(() => stageEl?.classList.remove("shake"), 400);
+                    if (statusEl) statusEl.textContent = "🔒 Clave incorrecta, revisa las pistas";
+                    showToast("Esa no es la combinación.");
+                }
             });
 
-            if (unlockBtn) {
-                unlockBtn.addEventListener("click", () => {
-                    const attempt = current.join("");
-                    if (attempt === secret) {
-                        playChime("open");
-                        localStorage.setItem(storageKey, "true");
-                        revealVault();
-                        showToast("¡Clave correcta! Comodín desbloqueado");
-                    } else {
-                        playChime("locked");
-                        if (stageEl) {
-                            stageEl.classList.add("shake");
-                            setTimeout(() => stageEl.classList.remove("shake"), 400);
-                        }
-                        if (statusEl) statusEl.textContent = "🔒 Clave incorrecta, revisa las pistas e inténtalo de nuevo.";
-                        showToast("Esa combinación no abre la caja");
-                    }
-                });
+            renderDigits();
+            if (localStorage.getItem(storageKey) === "true") {
+                unlockVaultUI(true);
             }
         }
 
-        const canvas = modalBody.querySelector("#draw-canvas");
-        if (canvas && item.type === "draw") {
-            const ctx = canvas.getContext("2d");
-            const swatches = modalBody.querySelectorAll(".swatch");
-            const brushInput = modalBody.querySelector("#brush-size");
-            const clearBtn = modalBody.querySelector("#clear-canvas-btn");
-            const saveBtn = modalBody.querySelector("#save-canvas-btn");
+        if (item.type === "finale") {
+            const capsules = Array.isArray(item.capsules) ? item.capsules : [];
+            const tabs = modalBody.querySelectorAll(".finale-tab");
+            const capText = modalBody.querySelector("#finale-capsule-text");
+            const wishInput = modalBody.querySelector("#finale-wish-input");
+            const launchBtn = modalBody.querySelector("#launch-wish-btn");
+            const wishReleased = modalBody.querySelector("#finale-wish-released");
+            const canvas = modalBody.querySelector("#finale-fireworks");
+            const countdownEl = modalBody.querySelector("#finale-countdown");
+            const countdownLabelEl = modalBody.querySelector("#finale-countdown-label");
+            const toastBtn = modalBody.querySelector("#finale-toast-btn");
 
-            let drawing = false;
-            let currentColor = "#ffe3a3";
-            let currentSize = brushInput ? Number(brushInput.value) : 5;
+            const palette = [
+                "#ffe3a3", // dorado cálido
+                "#ff9eb5", // rosa cuarzo
+                "#ff7a6b", // coral
+                "#7ec8e3", // azul cielo
+                "#b8f2d0", // verde menta
+                "#d8b4fe"  // lavanda
+            ];
 
-            ctx.fillStyle = "#161321";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.lineCap = "round";
-            ctx.lineJoin = "round";
-
-            function getPos(e) {
-                const rect = canvas.getBoundingClientRect();
-                const scaleX = canvas.width / rect.width;
-                const scaleY = canvas.height / rect.height;
-                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-                return {
-                    x: (clientX - rect.left) * scaleX,
-                    y: (clientY - rect.top) * scaleY
-                };
-            }
-
-            function startDraw(e) {
-                drawing = true;
-                const pos = getPos(e);
-                ctx.beginPath();
-                ctx.moveTo(pos.x, pos.y);
-                e.preventDefault();
-            }
-
-            function moveDraw(e) {
-                if (!drawing) return;
-                const pos = getPos(e);
-                ctx.strokeStyle = currentColor;
-                ctx.lineWidth = currentSize;
-                ctx.lineTo(pos.x, pos.y);
-                ctx.stroke();
-                e.preventDefault();
-            }
-
-            function endDraw() {
-                drawing = false;
-            }
-
-            const handleWindowMouseUp = () => endDraw();
-
-            canvas.addEventListener("mousedown", startDraw);
-            canvas.addEventListener("mousemove", moveDraw);
-            window.addEventListener("mouseup", handleWindowMouseUp);
-
-            canvas.addEventListener("touchstart", startDraw, { passive: false });
-            canvas.addEventListener("touchmove", moveDraw, { passive: false });
-            canvas.addEventListener("touchend", endDraw);
-
-            const prevCleanup = activeModalCleanup;
-            activeModalCleanup = () => {
-                if (typeof prevCleanup === "function") prevCleanup();
-                window.removeEventListener("mouseup", handleWindowMouseUp);
-            };
-
-            swatches.forEach((btn) => {
+            tabs.forEach((btn) => {
                 btn.addEventListener("click", () => {
-                    swatches.forEach((b) => b.classList.remove("active"));
-                    btn.classList.add("active");
-                    currentColor = btn.dataset.color || "#ffe3a3";
+                    const idx = Number(btn.dataset.cap);
+                    tabs.forEach((t) => t.classList.toggle("active", t === btn));
+                    if (capText && capsules[idx]) capText.textContent = capsules[idx].text;
                 });
             });
 
-            if (brushInput) {
-                brushInput.addEventListener("input", () => {
-                    currentSize = Number(brushInput.value);
+            let particles = [];
+            let rafId = null;
+            let waveTimeouts = [];
+            let ambientInterval = null;
+
+            function resizeCanvas() {
+                if (!canvas) return;
+                const rect = canvas.getBoundingClientRect();
+                canvas.width = Math.max(1, Math.floor(rect.width));
+                canvas.height = Math.max(1, Math.floor(rect.height));
+            }
+
+            function spawnBurst(cxRatio, cyRatio, count = 70, speedBoost = 1) {
+                if (!canvas) return;
+                resizeCanvas();
+                const cx = canvas.width * cxRatio;
+                const cy = canvas.height * cyRatio;
+
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+                    const speed = (1.3 + Math.random() * 3.8) * speedBoost;
+                    const color = palette[Math.floor(Math.random() * palette.length)];
+                    const isRibbon = Math.random() > 0.65;
+
+                    particles.push({
+                        x: cx,
+                        y: cy,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 0.6,
+                        life: 1,
+                        decay: 0.0065 + Math.random() * 0.0075,
+                        size: isRibbon ? 3.2 + Math.random() * 2.5 : 2 + Math.random() * 2.6,
+                        color,
+                        isRibbon,
+                        rotation: Math.random() * Math.PI * 2,
+                        rotSpeed: (Math.random() - 0.5) * 0.16,
+                        trail: []
+                    });
+                }
+            }
+
+            function launchToastShow(intensity = "normal") {
+                const waves = intensity === "epic"
+                    ? [
+                        [0.5, 0.22, 95, 1.15],
+                        [0.22, 0.32, 75, 1.0],
+                        [0.78, 0.30, 75, 1.0],
+                        [0.36, 0.18, 85, 1.2],
+                        [0.64, 0.24, 85, 1.1],
+                        [0.5, 0.42, 100, 1.25]
+                    ]
+                    : [
+                        [0.5, 0.24, 80, 1.05],
+                        [0.25, 0.34, 65, 0.95],
+                        [0.75, 0.32, 65, 0.95],
+                        [0.5, 0.18, 85, 1.15]
+                    ];
+
+                waves.forEach(([x, y, count, boost], idx) => {
+                    const t = setTimeout(() => {
+                        spawnBurst(x, y, count, boost);
+                        if (!rafId) rafId = requestAnimationFrame(tickSparks);
+                    }, idx * 420);
+                    waveTimeouts.push(t);
                 });
             }
 
-            if (clearBtn) {
-                clearBtn.addEventListener("click", () => {
-                    ctx.fillStyle = "#161321";
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+            function tickSparks() {
+                if (!canvas) return;
+                const ctx = canvas.getContext("2d");
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles = particles.filter((p) => p.life > 0);
+
+                particles.forEach((p) => {
+                    p.trail.push({ x: p.x, y: p.y, alpha: p.life });
+                    if (p.trail.length > 6) p.trail.shift();
+
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vx *= 0.988;
+                    p.vy = p.vy * 0.988 + 0.035;
+                    p.rotation += p.rotSpeed;
+                    p.life -= p.decay;
+
+                    const alpha = Math.max(0, p.life);
+
+                    if (!p.isRibbon && p.trail.length > 1) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.trail[0].x, p.trail[0].y);
+                        for (let i = 1; i < p.trail.length; i++) {
+                            ctx.lineTo(p.trail[i].x, p.trail[i].y);
+                        }
+                        ctx.strokeStyle = p.color;
+                        ctx.globalAlpha = alpha * 0.35;
+                        ctx.lineWidth = Math.max(1, p.size * 0.7);
+                        ctx.stroke();
+                    }
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rotation);
+                    ctx.globalAlpha = alpha;
+                    ctx.fillStyle = p.color;
+
+                    if (p.isRibbon) {
+                        ctx.fillRect(-p.size, -p.size * 0.38, p.size * 2, p.size * 0.76);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
                 });
+
+                if (particles.length > 0) {
+                    rafId = requestAnimationFrame(tickSparks);
+                } else {
+                    rafId = null;
+                }
             }
 
-            if (saveBtn) {
-                saveBtn.addEventListener("click", () => {
-                    const link = document.createElement("a");
-                    link.download = "dibujo-dia-22.png";
-                    link.href = canvas.toDataURL("image/png");
-                    link.click();
-                    showToast("Dibujo guardado");
-                });
+            function updateCountdown() {
+                if (!countdownEl) return;
+                const now = new Date();
+                const targetYear = now.getMonth() === 11 && now.getDate() === 31
+                    ? now.getFullYear() + 1
+                    : now.getFullYear();
+                const midnight = new Date(targetYear, 0, 1, 0, 0, 0);
+                const diff = midnight.getTime() - now.getTime();
+
+                if (diff <= 0) {
+                    countdownEl.textContent = "¡FELIZ AÑO!";
+                    if (countdownLabelEl) countdownLabelEl.textContent = "Medianoche alcanzada";
+                    return;
+                }
+
+                const totalSec = Math.floor(diff / 1000);
+                const hrs = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+                const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+                const secs = String(totalSec % 60).padStart(2, "0");
+                countdownEl.textContent = `${hrs}:${mins}:${secs}`;
             }
+
+            updateCountdown();
+            const countdownInterval = setInterval(updateCountdown, 1000);
+
+            toastBtn?.addEventListener("click", () => {
+                playChime("open");
+                launchToastShow("epic");
+                showToast("¡Salud por un año lleno de color!");
+            });
+
+            launchToastShow("normal");
+            ambientInterval = setInterval(() => {
+                if (particles.length < 180) {
+                    spawnBurst(0.2 + Math.random() * 0.6, 0.18 + Math.random() * 0.35, 36, 0.9);
+                    if (!rafId) rafId = requestAnimationFrame(tickSparks);
+                }
+            }, 2600);
+
+            launchBtn?.addEventListener("click", () => {
+                const wish = wishInput?.value.trim() || "";
+                if (!wish) {
+                    showToast("Escribe un deseo primero.");
+                    return;
+                }
+                playChime("open");
+                launchToastShow("epic");
+                if (wishReleased) {
+                    wishReleased.hidden = false;
+                    wishReleased.textContent = `✦ Deseo liberado: “${wish}”`;
+                }
+                if (wishInput) wishInput.value = "";
+            });
+
+            activeModalCleanup = () => {
+                clearInterval(countdownInterval);
+                clearInterval(ambientInterval);
+                waveTimeouts.forEach((t) => clearTimeout(t));
+                waveTimeouts = [];
+                if (rafId) cancelAnimationFrame(rafId);
+                particles = [];
+            };
         }
 
-        const copyBtn = modalBody.querySelector(".coupon-code-btn");
-        if (copyBtn) {
-            copyBtn.addEventListener("click", () => {
-                const code = copyBtn.dataset.code || "";
+        modalBody.querySelectorAll(".coupon-code-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const code = btn.dataset.code || "";
+                if (!code) return;
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(code).catch(() => {});
                 }
-                showToast("Código copiado: " + code);
+                showToast(`Código ${code} copiado`);
             });
-        }
+        });
 
         modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
     }
 
     function closeModal() {
-        if (!modal || !modalBody) return;
-        modal.classList.remove("active");
-        const media = modalBody.querySelector("video, audio");
-        if (media) media.pause();
+        if (!modal) return;
         if (typeof activeModalCleanup === "function") {
             activeModalCleanup();
             activeModalCleanup = null;
         }
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+        if (modalBody) modalBody.innerHTML = "";
     }
 
-    if (closeModalBtn) {
-        closeModalBtn.addEventListener("click", closeModal);
-    }
-    if (modal) {
-        modal.addEventListener("click", (e) => {
-            if (e.target === modal) closeModal();
-        });
-    }
+    closeModalBtn?.addEventListener("click", closeModal);
+    modal?.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal?.classList.contains("active")) {
+            closeModal();
+        }
+    });
 
-    if (devToggleBtn) {
-        devToggleBtn.addEventListener("click", () => {
-            devMode = !devMode;
-            devToggleBtn.textContent = devMode ? "Modo Prueba: ON (Todo abierto)" : "Modo Prueba: OFF";
-            renderCalendar();
-            showToast(devMode ? "Todos los días desbloqueados" : "Volviendo a fechas reales");
-        });
-    }
+    devToggleBtn?.addEventListener("click", () => {
+        devMode = !devMode;
+        devToggleBtn.textContent = devMode ? "Modo Prueba: ON (Todo abierto)" : "Modo Prueba: OFF";
+        renderCalendar();
+        showToast(devMode ? "Modo prueba activado" : "Modo prueba desactivado");
+    });
 
     renderCalendar();
 });

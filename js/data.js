@@ -291,11 +291,22 @@ const DAYS_DATA = [
     },
     {
         day: 31,
-        featured: true, // FIN DE AÑO
-        type: "video",
-        title: "31 de Diciembre: Por nuestro próximo año",
-        mediaUrl: "assets/video/dia31.mp4",
-        message: "Se acaba el año y este calendario, pero lo mejor apenas empieza. Gracias por hacer de este diciembre algo inolvidable. ¡Feliz Año Nuevo!",
-        dateLabel: "31 de Diciembre ★"
+        dateLabel: "31 de Diciembre ★",
+        title: "El brindis de medianoche",
+        featured: true,
+        calligraphy: true,
+        type: "finale",
+        finaleBadge: "RITUAL DE MEDIANOCHE • 31 DIC",
+        finalePhotoUrl: "assets/diaa.jpg",
+        finaleQuote: "No es solo que acabe el año; es que empieza otro contigo.",
+        capsules: [
+            { label: "Lo mejor", text: "Fue haberte conocido y haber compartido todo contigo" },
+            { label: "Lo que guardo", text: "Todos esos beos y tu sonrisita linda" },
+            { label: "Lo que viene", text: "Muchos viajes, abrazos y mas tiempo contigo mi vida" }
+        ],
+        wishPrompt: "Escribe aquí tu deseo en silencio y suéltalo al cielo...",
+        noteBody: "Gracias por este año entero.\nSi llegaste hasta aquí, ya sabes que no hay cierre sin ti.",
+        couponCode: "AÑO-NUEVO-31",
+        couponDetail: "Pase libre a una noche elegida por ti (cena, mirador o plan sorpresa) en enero."
     }
 ];
